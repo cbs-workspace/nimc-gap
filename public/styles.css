@@ -313,6 +313,91 @@ main { padding: 30px 24px 12px; }
   background: #fff;
 }
 
+.music-controls {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--green-dark);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(9, 49, 21, .28);
+}
+
+.music-controls[hidden] { display: none; }
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.music-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.music-btn .eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-btn .eq i {
+  width: 3px;
+  border-radius: 999px;
+  background: #b7e2b3;
+  animation: eqbar 1s ease-in-out infinite;
+}
+
+.music-btn .eq i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.music-btn .eq i:nth-child(2) { height: 14px; animation-delay: .13s; }
+.music-btn .eq i:nth-child(3) { height: 9px; animation-delay: .26s; }
+.music-btn .eq i:nth-child(4) { height: 16px; animation-delay: .39s; }
+.music-btn .eq i:nth-child(5) { height: 7px; animation-delay: .52s; }
+
+.music-btn.muted .eq i {
+  height: 6px;
+  opacity: .55;
+  animation: none;
+  background: rgba(255, 255, 255, .55);
+}
+
+.music-vol {
+  width: 92px;
+  height: 30px;
+  margin: 0;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  cursor: pointer;
+  accent-color: #b7e2b3;
+}
+
+.music-vol:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@keyframes eqbar {
+  0%, 100% { transform: scaleY(.55); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-btn .eq i { animation: none; }
+}
+
 @media (max-width: 680px) {
   body { font-size: 14.5px; }
 
@@ -375,6 +460,17 @@ main { padding: 30px 24px 12px; }
 
   .dialog-actions { width: 100%; }
   .dialog-actions .btn { flex: 1 1 auto; width: auto; }
+
+  .music-controls {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .music-btn { padding: 8px 10px; }
+  .music-btn .label { display: none; }
+  .music-vol { width: 76px; }
 }
 
 @media (max-width: 380px) {

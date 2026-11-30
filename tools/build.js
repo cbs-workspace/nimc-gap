@@ -49,6 +49,7 @@ for (const required of [
   'public/assets/Logo_CNL.png',
   'public/assets/Logo_NIMC.png',
   'public/assets/CBS_Logo_green.png',
+  'public/audio/music1.mp3',
   'Pre_Code.gs',
   'Post_Code.gs',
   'Pre_index.html',

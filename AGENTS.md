@@ -10,6 +10,7 @@ Two Google Apps Script web apps (pre and post NIMC training surveys) bound to on
 
 ## Public landing page
 - `public/` is a standalone static site; it embeds all four deployed GAS URLs in `<dialog>` iframes. `npm run build` copies it to `dist/` after checking those URLs, the footer text, modal markup and dashboard framing. `dist/` is gitignored.
+- Background music comes from `public/audio/music1.mp3`, starts at 0.3 volume on first interaction, and is copied into `dist/audio/`. The mute state and volume are stored in `localStorage`; do not add a query string to the track URL because this Pages project returns 404 for query strings.
 - Cloudflare Pages `nimc-gap` builds from repo root with command `npm run build`, output `dist`; pushes to `main` auto-deploy after the GitHub connection is made in the dashboard. GAS deployments stay manual and must use *New version* on the existing deployment.
 - Framing the dashboards is intentional: both `doGet()` branches in both `.gs` files must keep `setXFrameOptionsMode(ALLOWALL)` (accepting broader framing exposure for admin pages), and dashboard HTML must not reintroduce `<base target="_top">` or downloads will escape the iframe.
 - `Physics-pg/` is a separate dirty repo and is gitignored; never stage it when committing GAP.

@@ -370,7 +370,7 @@ The pre app also has its own `testScoring()` used to authorise services and veri
 
 ## 11. Public site, GitHub and Cloudflare Pages
 
-The static landing page is in `public/`. It embeds all four deployed GAS URLs in modal iframes and uses local copies of the three logos.
+The static landing page is in `public/`. It embeds all four deployed GAS URLs in modal iframes and uses local copies of the three logos. Background music uses `public/audio/music1.mp3` at 30% default volume; playback starts on the first interaction and the mute/volume choices are remembered locally.
 
 ```bash
 npm run build    # checks config, then copies public/ -> dist/ (no dependencies)
