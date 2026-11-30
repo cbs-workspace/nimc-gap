@@ -224,6 +224,8 @@ Template ID: 1bmW_kiGcw5XLnENCfqowU9n6AP76Lvs7HhjIHLYvfC8
 
 The account that owns/runs the script must have edit access to this Slide.
 
+Put `{{QR_CODE}}` alone in its own text box where the QR should appear. The code replaces that box with a QR image at the same position and size. `{{QR}}` and an image whose alt text/title is `{{QR_CODE}}` also work. If the template has no tag, a 90 pt QR is added at the bottom-right corner.
+
 ### Placeholders replaced
 
 | Placeholder | Source |
@@ -231,6 +233,7 @@ The account that owns/runs the script must have edit access to this Slide.
 | `{{FULL_NAME}}` | `SURNAME First Name Other Names` |
 | `{{Location}}` | Admin-set training location |
 | `{{CERT_NO}}` | Full submission number, e.g. `CNL-NIMC-2026-000001` |
+| `{{QR_CODE}}` | QR image linking to `<web-app-url>?verify=<cert-no>` |
 
 ### Admin-managed location
 
@@ -253,14 +256,18 @@ Changing the location affects future certificates only. Already issued PDFs and 
 1. Participant submits the post survey.
 2. The app generates the certificate before saving the response.
 3. A temporary copy of the Slide is created.
-4. The three placeholders are replaced.
+4. The three text placeholders are replaced and `{{QR_CODE}}` is filled with a verification QR image.
 5. The copy is exported as a PDF and then trashed.
 6. The response row is written to `Responses_Post`.
 7. The confirmation email is sent with the PDF attached.
 8. The issuance is recorded in `Certificates`.
 9. The success screen offers **Download PDF** and **Open & print**.
 
-If certificate generation fails, the submission is blocked and the reserved submission number is rolled back. The PDF itself is not saved in Drive; only the issuance record is kept in the Sheet.
+If certificate generation fails, the submission is blocked and the reserved submission number is rolled back. The PDF itself is not saved in Drive; only the issuance record is kept in the Sheet. QR generation uses `api.qrserver.com`, so an outage there also blocks certificate generation.
+
+### Verification
+
+Each QR encodes `<post-web-app-url>?verify=<cert-no>`. Opening it shows a small public read-only page with the awarded name, certificate number, training location and issue date, looked up from `Certificates`. No dashboard login is required. Every lookup is appended to `Certificate_Verification_Log`; logging is best effort and never blocks the result page.
 
 ---
 
