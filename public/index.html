@@ -77,10 +77,8 @@
     <div class="dialog-head">
       <div class="dialog-copy">
         <h2 id="appDialogTitle">Loading…</h2>
-        <p>If sign-in or a download looks unusual, use <strong>Open in new tab</strong>.</p>
       </div>
       <div class="dialog-actions">
-        <a id="dialogNewTab" class="btn btn--ghost" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>
         <button type="button" class="icon-btn" id="dialogClose" aria-label="Close dialog">&times;</button>
       </div>
     </div>
@@ -103,7 +101,6 @@
       var dialog = document.getElementById('appDialog');
       var frame = document.getElementById('appFrame');
       var title = document.getElementById('appDialogTitle');
-      var newTab = document.getElementById('dialogNewTab');
       var closeBtn = document.getElementById('dialogClose');
 
       function openApp(url, label) {
@@ -112,7 +109,6 @@
           return;
         }
         title.textContent = label;
-        newTab.href = url;
         frame.title = label;
         frame.src = url;
         dialog.showModal();
@@ -132,7 +128,6 @@
 
       dialog.addEventListener('close', function () {
         frame.src = 'about:blank';
-        newTab.href = '#';
       });
     })();
 

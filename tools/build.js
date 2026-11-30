@@ -64,6 +64,7 @@ for (const url of URLS) {
 }
 if (!site.includes(FOOTER)) fail('footer text does not match the GAS footer exactly');
 if (!site.includes('<dialog') || !site.includes('id="appFrame"')) fail('modal iframe markup is missing');
+if (/Open in new tab|dialogNewTab|btn--ghost/.test(site)) fail('new-tab fallback should be removed from the dialog header');
 
 for (const gs of ['Pre_Code.gs', 'Post_Code.gs']) {
   const code = read(gs);
