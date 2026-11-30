@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public entry point for the NIMC Enrolment Officers pre- and post-training surveys.">
+  <title>NIMC Enrolment Officers Training Survey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <img src="assets/Logo_CNL.png" alt="CNL logo" class="logo logo--left">
+      <div class="header-copy">
+        <h1>NIMC Enrolment Officers Training Survey</h1>
+        <h2>Pre- and Post-Training Web Apps</h2>
+        <p>Choose the live survey or dashboard you need. Each link opens inside this page; use the link in the dialog header if you prefer a separate tab.</p>
+      </div>
+      <img src="assets/Logo_NIMC.png" alt="NIMC logo" class="logo logo--right">
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">Start here</h2>
+        <p>Complete the pre-training survey before the workshop. After the workshop, complete the post-training survey to give feedback and receive your certificate.</p>
+      </section>
+
+      <section class="apps" aria-label="Survey and dashboard links">
+        <article class="card">
+          <div class="card-tag">Before training</div>
+          <h3>Pre-training survey</h3>
+          <p>Baseline needs assessment, self-assessed confidence, knowledge check and comments.</p>
+          <div class="actions">
+            <button type="button" class="btn btn--primary js-open-app" aria-haspopup="dialog"
+              data-title="Pre-training survey"
+              data-url="https://script.google.com/macros/s/AKfycbxD3LXPcltOr1IauHvyDkX25idEvx1SAyYMjLVpjqrvNraWxt7YwPKPPn8YVMzVTy_xGw/exec">Open participant survey</button>
+            <button type="button" class="btn btn--secondary js-open-app" aria-haspopup="dialog"
+              data-title="Pre-training dashboard"
+              data-url="https://script.google.com/macros/s/AKfycbxD3LXPcltOr1IauHvyDkX25idEvx1SAyYMjLVpjqrvNraWxt7YwPKPPn8YVMzVTy_xGw/exec?page=dashboard">Open dashboard</button>
+          </div>
+          <p class="audience">Dashboard access: admins, organisers and resource persons.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-tag card-tag--post">After training</div>
+          <h3>Post-training survey</h3>
+          <p>Learning check, training evaluation, satisfaction and certificate delivery.</p>
+          <div class="actions">
+            <button type="button" class="btn btn--primary js-open-app" aria-haspopup="dialog"
+              data-title="Post-training survey"
+              data-url="https://script.google.com/macros/s/AKfycbzSwclb147G3x8-MIniPFBgCn3-XCVKp61lk-dLokKfJlTQr_dSJrOXH0-zn4OaQ1SJ/exec">Open participant survey</button>
+            <button type="button" class="btn btn--secondary js-open-app" aria-haspopup="dialog"
+              data-title="Post-training dashboard"
+              data-url="https://script.google.com/macros/s/AKfycbzSwclb147G3x8-MIniPFBgCn3-XCVKp61lk-dLokKfJlTQr_dSJrOXH0-zn4OaQ1SJ/exec?page=dashboard">Open dashboard</button>
+          </div>
+          <p class="audience">Dashboard access: admins and organisers. Certificate settings are admin-only.</p>
+        </article>
+      </section>
+
+      <section class="info" aria-labelledby="info-title">
+        <h2 id="info-title">Dashboard users</h2>
+        <ul>
+          <li><strong>Pre dashboard:</strong> admin, organiser and resource person. Resource-person views are aggregate-only and suppress small groups.</li>
+          <li><strong>Post dashboard:</strong> admin and organiser. The Certificates page requires admin access.</li>
+          <li>Dashboards require sign-in with the account created in the relevant Apps Script project.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img src="assets/CBS_Logo_green.png" alt="CBS logo">
+      <p>&copy; 2026 Capacity Building and Support. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <dialog class="app-dialog" id="appDialog" aria-labelledby="appDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-copy">
+        <h2 id="appDialogTitle">Loading…</h2>
+        <p>If sign-in or a download looks unusual, use <strong>Open in new tab</strong>.</p>
+      </div>
+      <div class="dialog-actions">
+        <a id="dialogNewTab" class="btn btn--ghost" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+        <button type="button" class="icon-btn" id="dialogClose" aria-label="Close dialog">&times;</button>
+      </div>
+    </div>
+    <iframe id="appFrame" title="Survey or dashboard" src="about:blank"></iframe>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var dialog = document.getElementById('appDialog');
+      var frame = document.getElementById('appFrame');
+      var title = document.getElementById('appDialogTitle');
+      var newTab = document.getElementById('dialogNewTab');
+      var closeBtn = document.getElementById('dialogClose');
+
+      function openApp(url, label) {
+        if (typeof dialog.showModal !== 'function') {
+          window.open(url, '_blank', 'noopener');
+          return;
+        }
+        title.textContent = label;
+        newTab.href = url;
+        frame.title = label;
+        frame.src = url;
+        dialog.showModal();
+      }
+
+      document.querySelectorAll('.js-open-app').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openApp(button.dataset.url, button.dataset.title);
+        });
+      });
+
+      closeBtn.addEventListener('click', function () { dialog.close(); });
+
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener('close', function () {
+        frame.src = 'about:blank';
+        newTab.href = '#';
+      });
+    })();
+  </script>
+</body>
+</html>

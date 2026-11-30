@@ -1,0 +1,1417 @@
+<!-- @@PART:survey@@ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrolment Officers Post-Training Survey</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f3f5ee; min-height: 100vh; color: #333; }
+    .page { max-width: 860px; margin: 0 auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.1); }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; background: #e3dfaf; padding: 12px 20px; }
+    .logo { flex: 0 0 auto; max-height: 70px; width: auto; background: #fff; border-radius: 12px; padding: 4px; }
+    .header { flex: 1 1 auto; min-width: 0; background: transparent; text-align: center; padding: 0; }
+    .header h1 { font-size: 26px; color: #094f18; margin-bottom: 6px; }
+    .header h2 { font-size: 17px; color: #0e609e; font-weight: 600; margin-bottom: 10px; }
+    .header p { font-size: 14px; color: #444; line-height: 1.6; max-width: 640px; margin: 0 auto; }
+    .form-content { padding: 24px 20px; }
+    .section { margin-bottom: 36px; }
+    .section-title { font-size: 20px; color: #094f18; padding-bottom: 8px; border-bottom: 2px solid #31641b; margin-bottom: 8px; }
+    .section-desc { font-size: 13px; color: #666; font-style: italic; margin-bottom: 18px; line-height: 1.5; }
+    .form-row { display: flex; gap: 18px; flex-wrap: wrap; }
+    .form-group { flex: 1 1 250px; margin-bottom: 20px; }
+    label.lbl { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 7px; }
+    .req { color: #e74c3c; }
+    input[type=text], input[type=email], input[type=tel], select, textarea {
+      width: 100%; padding: 12px 14px; border: 2px solid #e1e8ed; border-radius: 8px; font-size: 16px; font-family: inherit; background: #fff; transition: all .25s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,.18); }
+    input.invalid, select.invalid, textarea.invalid { border-color: #e74c3c; background: #fff6f5; }
+    textarea { min-height: 130px; resize: vertical; }
+    .hint { font-size: 12px; color: #777; margin-top: 4px; }
+    .err { color: #e74c3c; font-size: 12.5px; margin-top: 4px; display: none; }
+    .err.show { display: block; }
+    .opt-group { border: 2px solid transparent; border-radius: 8px; padding: 4px; }
+    .opt-group.invalid { border-color: #e74c3c; background: #fff6f5; }
+    .opt { display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+    .opt:hover { background: #f4f7ef; }
+    .opt input { margin-top: 4px; width: 17px; height: 17px; flex: none; cursor: pointer; accent-color: #31641b; }
+    .opt span { line-height: 1.45; }
+    .scale-key { background: #f4f7ef; border-left: 4px solid #31641b; padding: 10px 14px; font-size: 13px; border-radius: 4px; margin-bottom: 18px; line-height: 1.7; }
+    .conf-item { border: 1px solid #e8ecdf; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+    .conf-item.invalid { border-color: #e74c3c; background: #fff6f5; }
+    .conf-q { font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+    .conf-scale { display: flex; gap: 8px; flex-wrap: wrap; }
+    .conf-scale label { flex: 1; text-align: center; border: 2px solid #e1e8ed; border-radius: 8px; padding: 8px 0; cursor: pointer; font-weight: 600; transition: all .2s; min-width: 52px; }
+    .conf-scale label:hover { border-color: #667eea; }
+    .conf-scale input { display: none; }
+    .conf-scale label:has(input:checked) { background: #31641b; border-color: #31641b; color: #fff; }
+    .conf-scale.num label { min-width: 42px; flex: 0 1 52px; }
+    .kq { border: 1px solid #e8ecdf; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .kq.invalid { border-color: #e74c3c; background: #fff6f5; }
+    .kq-q { font-weight: 600; margin-bottom: 8px; line-height: 1.5; }
+    .sub-banner { background: #094f18; color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; margin: 24px 0 14px; }
+    .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+    .btn { border: none; border-radius: 8px; padding: 14px 34px; font-size: 17px; font-weight: 600; cursor: pointer; min-width: 150px; transition: all .25s; color: #fff; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-preview { background: #0e609e; } .btn-submit { background: #5b0785; } .btn-edit { background: #6b7280; } .btn-ok { background: #094f18; }
+    .footer { background: transparent; color: #1f541c; text-align: center; padding: 22px 16px; }
+    .footer-logos { display: flex; justify-content: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+    .footer-logo { max-height: 64px; width: auto; background: #fff; border-radius: 10px; padding: 4px; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.55); align-items: center; justify-content: center; padding: 14px; }
+    .modal.show { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; padding: 0 24px 24px; animation: slide .3s ease; }
+    @keyframes slide { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal-head { background: #e3dfaf; margin: 0 -24px 16px; padding: 16px 24px; text-align: center; border-radius: 12px 12px 0 0; position: sticky; top: 0; }
+    .modal-head h2 { color: #094f18; font-size: 20px; }
+    .sum-sec { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e8ecdf; }
+    .sum-sec h3 { color: #094f18; font-size: 16px; margin-bottom: 8px; }
+    .sum-item { font-size: 14px; margin-bottom: 6px; line-height: 1.45; }
+    .sum-item b { color: #301bd1; }
+    .success-box { text-align: center; max-width: 520px; padding-top: 24px; }
+    .tick { font-size: 58px; color: #31641b; }
+    .subnum { background: #1f541c; color: #fff; padding: 14px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: bold; word-break: break-all; }
+    .cert-card { margin-top: 16px; padding: 16px; border: 1.5px solid #1f541c; border-radius: 10px; background: #f3f9f0; text-align: left; }
+    .cert-card[hidden] { display: none !important; }
+    .cert-card h3 { margin: 0 0 8px; color: #094f18; font-size: 17px; text-align: center; }
+    .cert-meta { font-size: 14px; color: #444; margin: 4px 0; word-break: break-all; }
+    .cert-meta b { color: #1f541c; }
+    .cert-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .cert-actions .btn { min-width: 140px; padding: 10px 18px; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .loading { display: none; text-align: center; padding: 40px 0; }
+    .loading.show { display: block; }
+    .spinner { border: 4px solid #eee; border-top-color: #31641b; border-radius: 50%; width: 42px; height: 42px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #printArea { display: none; }
+    @media print {
+      body { background: #fff; } .page, .modal { display: none !important; }
+      #printArea { display: block; padding: 20px; font-family: Arial, sans-serif; }
+      #printArea .subnum { background: #1f541c !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sum-sec { page-break-inside: avoid; }
+    }
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: wrap; justify-content: center; }
+      .header { order: 3; flex-basis: 100%; margin-top: 8px; }
+      .header h1 { font-size: 21px; } .logo, .footer-logo { max-height: 52px; }
+      .btn { width: 100%; } .modal-box { padding: 0 16px 18px; } .modal-head { margin: 0 -16px 14px; }
+      .conf-scale label { min-width: 44px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <img src="https://drive.google.com/thumbnail?id=1Lb8o73KUPVch0nmvrrugPgivQbxyPsQj" class="CNL logo" alt="CNL Logo">
+      <div class="header">
+        <h1>Enrolment Officers Post-Training Survey</h1>
+        <h2>Post-Training Survey</h2>
+        <p>Thank you for attending. Please complete this survey to assess what you learned and to give feedback on the training, the organisation and the resource person. Your honest feedback will be used to improve future trainings. You will receive your certificate after you submit. It will take about 25 minutes.</p>
+      </div>
+      <img src="https://drive.google.com/thumbnail?id=1BQ0bWrVG89dqRBjh7DAruzDqLhjAjiIe" class="logo" alt="Logo">
+    </div>
+
+    <div class="form-content" id="formContent">
+      <form id="surveyForm" novalidate autocomplete="off">
+        <div class="section">
+          <h2 class="section-title">Section 1: About You</h2>
+          <p class="section-desc">These details are used to match your responses with the pre-training survey and for group analysis.</p>
+          <div class="form-row">
+            <div class="form-group"><label class="lbl" for="surname">1.1 Surname <span class="req">*</span></label>
+              <input type="text" id="surname" placeholder="SURNAME" style="text-transform:uppercase"><div class="err" id="surnameErr">Please enter your surname</div></div>
+            <div class="form-group"><label class="lbl" for="firstName">1.2 First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" placeholder="First name"><div class="err" id="firstNameErr">Please enter your first name</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="lbl" for="otherNames">1.3 Other Names</label>
+              <input type="text" id="otherNames" placeholder="Optional"></div>
+            <div class="form-group"><label class="lbl" for="staffId">1.4 Staff or Enrolment Officer ID</label>
+              <input type="text" id="staffId" placeholder="Optional"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="lbl" for="phone">1.5 Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" inputmode="numeric" maxlength="11" placeholder="e.g. 08012345678">
+              <div class="err" id="phoneErr">Phone must be 11 digits starting with 0</div></div>
+            <div class="form-group"><label class="lbl" for="email">1.6 Email <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="name@example.com"><div class="err" id="emailErr">Please enter a valid email address</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="lbl" for="sex">1.7 Sex <span class="req">*</span></label><select id="sex"></select><div class="err" id="sexErr">Please select an option</div></div>
+            <div class="form-group"><label class="lbl" for="state">1.8 State of Posting <span class="req">*</span></label><select id="state"></select><div class="err" id="stateErr">Please select a state</div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 2: Confidence After Training</h2>
+          <p class="section-desc">Rate your confidence in each area now that the training is complete.</p>
+          <div class="scale-key"><b>1</b> = Not confident at all &nbsp; <b>2</b> = Slightly confident &nbsp; <b>3</b> = Moderately confident &nbsp; <b>4</b> = Confident &nbsp; <b>5</b> = Very confident</div>
+          <div id="confList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 3: Knowledge Check</h2>
+          <p class="section-desc">Choose the single best answer. The questions are the same as in the pre-training survey.</p>
+          <div id="kList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 4: Training Organisation and Logistics</h2>
+          <p class="section-desc">Rate how much you agree with each statement.</p>
+          <div class="scale-key"><b>1</b> = Strongly disagree &nbsp; <b>2</b> = Disagree &nbsp; <b>3</b> = Neutral &nbsp; <b>4</b> = Agree &nbsp; <b>5</b> = Strongly agree</div>
+          <div id="orgList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 5: Training Content and Structure</h2>
+          <p class="section-desc">Rate how much you agree with each statement.</p>
+          <div class="scale-key"><b>1</b> = Strongly disagree &nbsp; <b>2</b> = Disagree &nbsp; <b>3</b> = Neutral &nbsp; <b>4</b> = Agree &nbsp; <b>5</b> = Strongly agree</div>
+          <div id="contentList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 6: Resource Person's Delivery</h2>
+          <p class="section-desc">Rate how much you agree with each statement.</p>
+          <div class="scale-key"><b>1</b> = Strongly disagree &nbsp; <b>2</b> = Disagree &nbsp; <b>3</b> = Neutral &nbsp; <b>4</b> = Agree &nbsp; <b>5</b> = Strongly agree</div>
+          <div id="rpList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 7: Session Ratings</h2>
+          <p class="section-desc">Rate each session.</p>
+          <div class="scale-key"><b>1</b> = Poor &nbsp; <b>2</b> = Fair &nbsp; <b>3</b> = Good &nbsp; <b>4</b> = Very good &nbsp; <b>5</b> = Excellent</div>
+          <div id="sessionList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 8: Satisfaction and Outcomes</h2>
+          <p class="section-desc">Rate how satisfied you are with each of the following.</p>
+          <div class="scale-key"><b>1</b> = Very dissatisfied &nbsp; <b>2</b> = Dissatisfied &nbsp; <b>3</b> = Neutral &nbsp; <b>4</b> = Satisfied &nbsp; <b>5</b> = Very satisfied</div>
+          <div id="satList"></div>
+          <div class="conf-item" id="boxT6"><div class="conf-q">T6. The training met my expectations.</div><div class="opt-group" id="expectGroup"></div></div>
+          <div class="conf-item" id="boxT7"><div class="conf-q">T7. The length of the training was:</div><div class="opt-group" id="lengthGroup"></div></div>
+          <div class="conf-item" id="boxT8"><div class="conf-q">T8. How likely are you to recommend this training to a colleague? (0 = Not at all likely, 10 = Extremely likely)</div><div class="conf-scale num" id="recommendGroup"></div></div>
+          <div class="conf-item" id="boxT9"><div class="conf-q">T9. I will apply what I learned in my daily work.</div><div class="opt-group" id="applyGroup"></div></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Section 9: Comments</h2>
+          <div class="form-group"><label class="lbl" for="comments">9.1 Please share your comments on the training, including what was most useful, what should be improved, and any remarks on the organisation and the resource person.</label>
+            <textarea id="comments" placeholder="Type your comments here..."></textarea></div>
+        </div>
+
+        <div class="btns"><button type="button" class="btn btn-preview" id="previewBtn">Preview Submission</button></div>
+      </form>
+    </div>
+    <div class="loading" id="loading"><div class="spinner"></div><p>Submitting your feedback...</p></div>
+
+    <div class="footer">
+      <div class="footer-logos">
+        <img src="https://drive.google.com/thumbnail?id=1rovoohmsc10VxMnig2NbrDv5_aaH9ukJ" class="footer-logo" alt="CBS Logo">
+      </div>
+      <p>&copy; 2026 Capacity Building and Support. All rights reserved.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="previewModal"><div class="modal-box">
+    <div class="modal-head"><h2>Preview Your Submission</h2></div>
+    <div id="previewContent"></div>
+    <div class="btns">
+      <button type="button" class="btn btn-edit" id="editBtn">Edit</button>
+      <button type="button" class="btn btn-submit" id="submitBtn">Submit Survey</button>
+    </div>
+  </div></div>
+
+  <div class="modal" id="successModal"><div class="modal-box success-box">
+    <div class="tick">&#10003;</div>
+    <h2>Your survey has been submitted successfully. Thank you!</h2>
+    <div class="subnum" id="subNum"></div>
+    <p id="emailNote"></p>
+    <div id="certCard" class="cert-card" hidden>
+      <h3>Your certificate is ready</h3>
+      <div class="cert-meta">Certificate No: <b id="certNo"></b></div>
+      <div class="cert-meta">Name printed: <b id="certName"></b></div>
+      <div class="cert-meta">Location: <b id="certLocation"></b></div>
+      <div class="cert-actions">
+        <a id="certDownload" class="btn btn-ok" href="#">Download PDF</a>
+        <button type="button" class="btn btn-edit" id="certOpen">Open &amp; print</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn btn-ok" onclick="window.print()">Print This Page</button>
+      <button type="button" class="btn btn-edit" id="doneBtn">Close</button>
+    </div>
+  </div></div>
+
+  <div id="printArea"></div>
+
+<script>
+  var STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
+  var SEX = ['Male','Female','Prefer not to say'];
+
+  var CONF = [
+    'Enrolling clients using the Windows application',
+    'Enrolling clients using the Android (KOICA) application',
+    'Registering amputees',
+    'Handling special cases (minors, elderly, persons with disabilities, non-citizens)',
+    'Capturing good quality biometrics and avoiding rejections',
+    'Using NINAUTH to verify identity',
+    'Guiding clients on self-service modification',
+    'NIN slip and card issuance',
+    'Understanding error messages and taking the right action',
+    'Transferring a licence from a faulty system and preparing a device for formatting',
+    'Generating and reconciling reports',
+    'Working with partners and agents',
+    'Registration requirements and the role of Identifiers under the NIMC Act, 2026',
+    'Offences and penalties for officers and agents under the NIMC Act, 2026',
+    "Protecting clients' personal data and handling disclosure requests"
+  ];
+
+  var KQ = [
+    ['What is NINAUTH mainly used for?', ['Enrolling new clients into the database','Printing NIN slips',"Verifying or authenticating a person's identity using their NIN",'Transferring enrolment licences']],
+    ['A client who has lost both hands comes for enrolment. What should the officer do?', ['Use the amputee registration process and capture the biometrics that are available, as guided in the training','Turn the client away because fingerprints cannot be captured',"Capture another person's fingerprints in their place",'Ask the client to come back after getting prosthetics']],
+    ['A fingerprint capture keeps getting rejected for poor quality. What should you do first?', ['Skip the fingerprint and continue','Restart the whole enrolment from the beginning','Reduce the number of fingers captured',"Clean the scanner and the client's fingers, then recapture"]],
+    ['When enrolling a child, the officer should:', ['Enrol without any supporting person present','Follow the current guardian and documentation requirements for minors','Refuse to enrol all children','Ask the child to sign the consent form']],
+    ['A client can complete their modification through the self-service portal. What is the best action for the officer?', ['Charge the client to do it for them','Guide the client to use the self-service option where applicable, and handle only what the process requires the officer to handle','Tell the client modification is impossible','Enrol the client again as a new person']],
+    ['An unfamiliar error message appears during enrolment. What is the best action?', ['Keep retrying until it disappears','Format the device immediately','Hand the device to a colleague','Note the exact message (with a screenshot), check the error guide, and escalate through the support channel if unresolved']],
+    ['An enrolment system develops a fault. How should its licence be handled?', ['Follow the official licence transfer process','Install the same licence on any other device without approval','Delete the licence','Share the login details with another officer']],
+    ['Before formatting an enrolment device, what must be done?', ['Nothing, formatting is always safe','Uninstall the application first without checking records','Ensure all captured records have been synced or secured as required, and follow the approved steps','Ask the client to confirm their details']],
+    ['Why should enrolment reports be generated and reconciled regularly?', ['To make the work look busy','Only when requested by a client','To reduce the number of enrolments','To track enrolments, detect discrepancies and ensure records match']],
+    ['You notice a partner or agent behaving irregularly during enrolments. What should you do?', ['Ignore it because they are not your staff','Report it through the official escalation channel','Confront them publicly','Post about it on social media']],
+    ['Which law currently establishes the National Identity Management Commission and the National Identity Database?', ['NIMC Act, 2007, which is still in force','Nigeria Data Protection Act, 2023','NIMC (Establishment) Act, 2026, which repealed the 2007 Act','Cybercrimes (Prohibition, Prevention, etc.) Act, 2015']],
+    ['What must a registrable person submit at an enrolling agency?', ['Demographic information, biometric information and a government issued identification document','Demographic information only','Biometric information only','A letter from a local government chairman']],
+    ['A registrable person has no government issued identification document. Which option may the Commission use?', ['Refuse enrolment in all cases','Require a relative of legal age, already registered, to identify the person under oath (an Identifier)','Allow any passer-by to identify the person','Enrol the person without any identification']],
+    ['At the time of enrolment, the individual must be informed of:', ["The officer's salary and allowances",'The names of other people enrolled that day','Nothing, since enrolment is compulsory','How the information will be used, the nature of recipients it may be shared with, and the right to access it and how to request access']],
+    ['Which statement about a National Identification Number is correct?', ['It bears no relation to the attributes or identity of the holder and cannot be re-assigned','It can be re-assigned to another person after some years',"It is formed from the holder's date of birth",'It is valid only for banking']],
+    ['Does issuance of a NIN or identity credential serve as incontrovertible proof of citizenship?', ['Yes, always','Yes, but only for adults','No, it is not to be construed as incontrovertible proof of citizenship','Yes, if the card has been issued']],
+    ['An officer charges a fee the Commission has not prescribed. Under section 31, what is the consequence?', ['A verbal warning only','An offence, with a fine of at least \u20A6500,000 or imprisonment of at least one year, and dismissal for an officer of the Commission','No offence if the client agrees to pay','A fine of at least \u20A610,000,000 and no other penalty']],
+    ['An officer or agent unlawfully makes a false entry into the Database or facilitates issuance of a NIN. What is the penalty?', ['A fine of at least \u20A6500,000 only','Suspension for one month','No penalty if no money was received','A fine of at least \u20A610,000,000 or imprisonment of at least five years, with dismissal for an officer of the Commission']],
+    ['Which of the following, if done without lawful authorisation by the Commission, is an offence under the Act?', ["Capturing a client's fingerprints during enrolment",'Explaining the enrolment process to a client','Copying data from the Database onto a removable storage device',"Printing a client's NIN slip through the approved process"]],
+    ['What is AES?', ['The South Korean donor agency that funded the identity project',"NIMC's official Android Enrolment Software used on certified Android devices to capture NIN data",'A type of biometric fingerprint scanner','A reporting and reconciliation tool for Windows only']]
+  ];
+  var LETTERS = ['A','B','C','D'];
+
+  var ORG = [
+    'I received adequate notice and information about the training.',
+    'Registration and check-in on arrival were orderly.',
+    'The venue was suitable (space, seating, ventilation, noise).',
+    'The sound system, projector and other audio-visual equipment worked well.',
+    'Power supply and internet access supported the practical sessions.',
+    'Breakfast was of good quality and served at a suitable time.',
+    'The programme started and ended at the scheduled times.',
+    'The training materials and handouts were adequate.',
+    'The organising team was helpful and responsive.'
+  ];
+  var CONTENT = [
+    'The training objectives were clear.',
+    'The content was relevant to my daily work.',
+    'The topics were pitched at the right level for me.',
+    'The sessions followed a logical order.',
+    'The updates on enrolment and verification were useful and new to me.',
+    'The hands-on sessions gave me enough practice.',
+    'The NIMC Act, 2026 session helped me understand my responsibilities.',
+    'There was enough time for questions and discussion.'
+  ];
+  var RP = [
+    'The resource person showed strong knowledge of the subject.',
+    'The resource person explained topics clearly.',
+    'The resource person used practical examples and demonstrations.',
+    'The resource person encouraged questions and answered them satisfactorily.',
+    'The resource person kept the session engaging.',
+    'The resource person managed time well.',
+    'The resource person was respectful and approachable.',
+    'The resource person managed the large group well.'
+  ];
+  var SESSIONS = [
+    'Overview of enrolment applications',
+    'Windows enrolment updates (including amputee registration)',
+    'Android (KOICA) enrolment updates (including amputee registration)',
+    'Special cases and data quality',
+    'NINAUTH and updates',
+    'Self-service modification',
+    'NIN slip and card issuance',
+    'Error messages, licence transfer and device formatting',
+    'Hands-on practice and troubleshooting sessions',
+    'Report generation and partner/agent management',
+    'NIMC Act, 2026',
+    'Data protection, ethics and code of conduct'
+  ];
+  var SAT = [
+    'The training overall',
+    'The organisation of the training',
+    "The resource person's delivery",
+    'The usefulness of what I learned for my work',
+    'The training materials and demonstrations'
+  ];
+  var EXPECT = ['Not at all','Partly','Mostly','Fully','Exceeded my expectations'];
+  var LENGTH = ['Too short','About right','Too long'];
+  var APPLY = ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function titleCase(s) { return s.toLowerCase().replace(/(^|[\s\-'])([a-z])/g, function(m,p,c){ return p + c.toUpperCase(); }); }
+
+  /* ---------- Build dynamic parts ---------- */
+  function fillSelect(id, list, placeholder) {
+    var el = $(id);
+    el.innerHTML = '<option value="">' + placeholder + '</option>' + list.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+  }
+  function fillRadios(id, name, list) {
+    $(id).innerHTML = list.map(function(v){
+      return '<label class="opt"><input type="radio" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + '</span></label>';
+    }).join('');
+  }
+  function fillLetters(id, name, list) {
+    $(id).innerHTML = list.map(function(v, i){
+      return '<label class="opt"><input type="radio" name="' + name + '" value="' + LETTERS[i] + '"><span><b>' + LETTERS[i] + '.</b> ' + esc(v) + '</span></label>';
+    }).join('');
+  }
+  function fillNumbers(id, name, max) {
+    var h = '';
+    for (var i = 0; i <= max; i++) h += '<label><input type="radio" name="' + name + '" value="' + i + '"><span>' + i + '</span></label>';
+    $(id).innerHTML = h;
+  }
+  function buildRatings(container, items, prefix) {
+    $(container).innerHTML = items.map(function(t, i){
+      var id = prefix + (i + 1), h = '';
+      for (var r = 1; r <= 5; r++) h += '<label><input type="radio" name="' + id + '" value="' + r + '"><span>' + r + '</span></label>';
+      return '<div class="conf-item" id="box' + id + '"><div class="conf-q">' + id + '. ' + esc(t) + '</div><div class="conf-scale">' + h + '</div></div>';
+    }).join('');
+  }
+
+  fillSelect('sex', SEX, 'Select sex');
+  fillSelect('state', STATES, 'Select state');
+
+  buildRatings('confList', CONF, 'B');
+  var kHtml = '';
+  KQ.forEach(function(q, i){
+    var n = i + 1;
+    if (n === 11) kHtml += '<div class="sub-banner">Questions C11 to C20 are based on the NIMC (Establishment) Act, 2026</div>';
+    kHtml += '<div class="kq" id="kBox' + n + '"><div class="kq-q">C' + n + '. ' + esc(q[0]) + '</div>' +
+      q[1].map(function(o, j){
+        return '<label class="opt"><input type="radio" name="C' + n + '" value="' + LETTERS[j] + '"><span><b>' + LETTERS[j] + '.</b> ' + esc(o) + '</span></label>';
+      }).join('') + '</div>';
+  });
+  $('kList').innerHTML = kHtml;
+
+  buildRatings('orgList', ORG, 'O');
+  buildRatings('contentList', CONTENT, 'D');
+  buildRatings('rpList', RP, 'R');
+  buildRatings('sessionList', SESSIONS, 'S');
+  buildRatings('satList', SAT, 'T');
+  fillLetters('expectGroup', 'T6', EXPECT);
+  fillLetters('lengthGroup', 'T7', LENGTH);
+  fillNumbers('recommendGroup', 'T8', 10);
+  fillLetters('applyGroup', 'T9', APPLY);
+
+  /* ---------- Auto formatting ---------- */
+  $('surname').addEventListener('input', function(){ this.value = this.value.toUpperCase(); });
+  ['firstName','otherNames'].forEach(function(id){
+    $(id).addEventListener('input', function(){ this.value = titleCase(this.value); });
+  });
+  $('phone').addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 11); validatePhone(); });
+  $('email').addEventListener('input', validateEmail);
+
+  function validatePhone() {
+    var ok = /^0\d{10}$/.test($('phone').value);
+    $('phone').classList.toggle('invalid', !ok && $('phone').value !== '');
+    $('phoneErr').classList.toggle('show', !ok && $('phone').value !== '');
+    return ok;
+  }
+  function validateEmail() {
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim());
+    $('email').classList.toggle('invalid', !ok && $('email').value !== '');
+    $('emailErr').classList.toggle('show', !ok && $('email').value !== '');
+    return ok;
+  }
+
+  /* ---------- Data + validation ---------- */
+  function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+
+  function getData() {
+    var d = {
+      surname: $('surname').value.trim().toUpperCase(),
+      firstName: titleCase($('firstName').value.trim()),
+      otherNames: titleCase($('otherNames').value.trim()),
+      staffId: $('staffId').value.trim(),
+      phone: $('phone').value.trim(),
+      email: $('email').value.trim(),
+      sex: $('sex').value, state: $('state').value,
+      confidence: {}, knowledge: {}, org: {}, content: {}, rp: {}, sessions: {}, t: {},
+      comments: $('comments').value.trim()
+    };
+    for (var i = 1; i <= 15; i++) d.confidence['B' + i] = radioVal('B' + i);
+    for (var j = 1; j <= 20; j++) d.knowledge['C' + j] = radioVal('C' + j);
+    for (var a = 1; a <= 9; a++) d.org['O' + a] = radioVal('O' + a);
+    for (var b = 1; b <= 8; b++) { d.content['D' + b] = radioVal('D' + b); d.rp['R' + b] = radioVal('R' + b); }
+    for (var c = 1; c <= 12; c++) d.sessions['S' + c] = radioVal('S' + c);
+    for (var e = 1; e <= 5; e++) d.t['T' + e] = radioVal('T' + e);
+    d.t.T6 = radioVal('T6'); d.t.T7 = radioVal('T7'); d.t.T8 = radioVal('T8'); d.t.T9 = radioVal('T9');
+    return d;
+  }
+
+  function mark(el, errId, bad) {
+    el.classList.toggle('invalid', bad);
+    if (errId) $(errId).classList.toggle('show', bad);
+    return bad;
+  }
+
+  function validate() {
+    var d = getData(), first = null, bad = false;
+    function flag(el, isBad) { if (isBad) { bad = true; if (!first) first = el; } }
+
+    flag($('surname'), mark($('surname'), 'surnameErr', !d.surname));
+    flag($('firstName'), mark($('firstName'), 'firstNameErr', !d.firstName));
+    var pBad = !/^0\d{10}$/.test(d.phone);
+    $('phone').classList.toggle('invalid', pBad); $('phoneErr').classList.toggle('show', pBad); flag($('phone'), pBad);
+    var eBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+    $('email').classList.toggle('invalid', eBad); $('emailErr').classList.toggle('show', eBad); flag($('email'), eBad);
+    flag($('sex'), mark($('sex'), 'sexErr', !d.sex));
+    flag($('state'), mark($('state'), 'stateErr', !d.state));
+
+    [['B',15],['O',9],['D',8],['R',8],['S',12],['T',5]].forEach(function(p){
+      for (var i = 1; i <= p[1]; i++) {
+        var id = p[0] + i, key = p[0] === 'T' ? 't' : (p[0] === 'B' ? 'confidence' : p[0] === 'O' ? 'org' : p[0] === 'D' ? 'content' : p[0] === 'R' ? 'rp' : 'sessions');
+        var val = key === 't' ? d.t[id] : d[key][id];
+        flag($('box' + id), mark($('box' + id), null, !val));
+      }
+    });
+    for (var j = 1; j <= 20; j++) flag($('kBox' + j), mark($('kBox' + j), null, !d.knowledge['C' + j]));
+    ['T6','T7','T8','T9'].forEach(function(id){ flag($('box' + id), mark($('box' + id), null, d.t[id] === '')); });
+
+    if (bad && first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      alert('Please complete all required fields. Highlighted items need your attention.');
+    }
+    return !bad;
+  }
+
+  // Clear invalid styling as the user corrects things
+  document.addEventListener('change', function(e){
+    var box = e.target.closest ? e.target.closest('.conf-item, .kq, .opt-group') : null;
+    if (box) box.classList.remove('invalid');
+    if (e.target.tagName === 'SELECT') e.target.classList.remove('invalid');
+  });
+  ['surname','firstName','phone','email'].forEach(function(id){ $(id).addEventListener('input', function(){ this.classList.remove('invalid'); }); });
+
+  /* ---------- Summary ---------- */
+  function sumSec(title, lines) {
+    return '<div class="sum-sec"><h3>' + esc(title) + '</h3>' + lines.map(function(r){
+      return '<div class="sum-item"><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function ratingLines(items, prefix, values) {
+    return items.map(function(t, i){
+      var id = prefix + (i + 1);
+      return [id + '. ' + t, values[id] + ' / 5'];
+    });
+  }
+  function buildSummary(d) {
+    var name = (d.surname + ' ' + d.firstName + (d.otherNames ? ' ' + d.otherNames : '')).trim();
+    var h = sumSec('Section 1: About You', [
+      ['Full Name', name], ['Staff/Enrolment Officer ID', d.staffId || '-'], ['Phone Number', d.phone],
+      ['Email', d.email], ['Sex', d.sex], ['State of Posting', d.state]
+    ]);
+    h += sumSec('Section 2: Confidence After Training', ratingLines(CONF, 'B', d.confidence));
+    h += sumSec('Section 3: Knowledge Check (your answers)', KQ.map(function(q, i){
+      var L = d.knowledge['C' + (i + 1)], idx = LETTERS.indexOf(L);
+      return ['C' + (i + 1), L + '. ' + q[1][idx]];
+    }));
+    h += sumSec('Section 4: Organisation and Logistics', ratingLines(ORG, 'O', d.org));
+    h += sumSec('Section 5: Content and Structure', ratingLines(CONTENT, 'D', d.content));
+    h += sumSec("Section 6: Resource Person's Delivery", ratingLines(RP, 'R', d.rp));
+    h += sumSec('Section 7: Session Ratings', ratingLines(SESSIONS, 'S', d.sessions));
+    var tLines = ratingLines(SAT, 'T', d.t);
+    tLines.push(['T6. The training met my expectations', EXPECT[LETTERS.indexOf(d.t.T6)] + ' (' + d.t.T6 + ')']);
+    tLines.push(['T7. Length of the training', LENGTH[LETTERS.indexOf(d.t.T7)] + ' (' + d.t.T7 + ')']);
+    tLines.push(['T8. Recommend to a colleague', d.t.T8 + ' out of 10']);
+    tLines.push(['T9. I will apply what I learned', APPLY[LETTERS.indexOf(d.t.T9)] + ' (' + d.t.T9 + ')']);
+    h += sumSec('Section 8: Satisfaction and Outcomes', tLines);
+    h += sumSec('Section 9: Comments', [['9.1 Comments', d.comments || 'No comment provided']]);
+    return h;
+  }
+
+  var lastSummary = '';
+  var submitting = false;
+  var certBlobUrl = null;
+
+  function pdfBlobFromBase64(b64) {
+    var bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'application/pdf' });
+  }
+
+  function showCertificate(cert) {
+    if (certBlobUrl) URL.revokeObjectURL(certBlobUrl);
+    certBlobUrl = URL.createObjectURL(pdfBlobFromBase64(cert.pdfBase64));
+    $('certNo').textContent = cert.certNo;
+    $('certName').textContent = cert.fullName;
+    $('certLocation').textContent = cert.location;
+    var dl = $('certDownload');
+    dl.href = certBlobUrl;
+    dl.setAttribute('download', cert.fileName);
+    $('certCard').hidden = false;
+  }
+  $('previewBtn').addEventListener('click', function(){
+    if (!validate()) return;
+    lastSummary = buildSummary(getData());
+    $('previewContent').innerHTML = lastSummary;
+    $('previewModal').classList.add('show');
+  });
+  $('editBtn').addEventListener('click', function(){ $('previewModal').classList.remove('show'); });
+  $('previewModal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('show'); });
+
+  /* ---------- Submit ---------- */
+  $('submitBtn').addEventListener('click', function(){
+    if (submitting) return;
+    if (!validate()) { $('previewModal').classList.remove('show'); return; }
+    submitting = true;
+    var data = getData();
+    var btn = this; btn.disabled = true;
+    $('previewModal').classList.remove('show');
+    $('formContent').style.display = 'none';
+    $('loading').classList.add('show');
+
+    google.script.run
+      .withSuccessHandler(function(res){
+        submitting = false;
+        btn.disabled = false;
+        $('loading').classList.remove('show');
+        if (!res || !res.success) {
+          alert('Could not submit: ' + (res && res.error ? res.error : 'Unknown error'));
+          $('formContent').style.display = 'block';
+          return;
+        }
+        $('certCard').hidden = true;
+        $('subNum').textContent = 'Submission Number: ' + res.submissionNumber;
+        $('emailNote').textContent = res.emailSent
+          ? 'A confirmation email with your Submission Number, summary and certificate PDF has been sent to ' + data.email + '.'
+          : 'Your response and certificate were saved, but the confirmation email could not be sent. Use the Download PDF button below and keep your Submission Number.';
+        $('printArea').innerHTML =
+          '<div style="text-align:center;margin-bottom:20px;"><h1 style="color:#094f18;">Enrolment Officers Post-Training Survey</h1>' +
+          '<p>Submission Confirmation &mdash; ' + esc(res.timestamp) + '</p>' +
+          '<div class="subnum">Submission Number: ' + esc(res.submissionNumber) + '</div>' +
+          '<p style="text-align:center;font-weight:600;">Certificate No: ' + esc(res.certificate.certNo) + '</p></div>' + lastSummary +
+          '<div style="text-align:center;margin-top:30px;padding-top:14px;border-top:1px solid #ccc;color:#1f541c;">' +
+          '&copy; 2026 Capacity Building and Support. All rights reserved.</div>';
+        if (res.certificate && res.certificate.pdfBase64) showCertificate(res.certificate);
+        $('successModal').classList.add('show');
+      })
+      .withFailureHandler(function(err){
+        submitting = false;
+        btn.disabled = false;
+        $('loading').classList.remove('show');
+        $('formContent').style.display = 'block';
+        alert('Error submitting form: ' + (err && err.message ? err.message : err));
+      })
+      .submitForm(data);
+  });
+
+  $('certOpen').addEventListener('click', function(){
+    if (!certBlobUrl) return;
+    var w = window.open(certBlobUrl, '_blank');
+    if (!w) alert('Your browser blocked the pop-up. Please use the Download PDF button instead.');
+  });
+
+  $('doneBtn').addEventListener('click', function(){
+    $('successModal').classList.remove('show');
+    if (certBlobUrl) { URL.revokeObjectURL(certBlobUrl); certBlobUrl = null; }
+    $('surveyForm').reset();
+    $('formContent').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
+
+
+<!-- @@PART:dashboard@@ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Embedded in the public-site modal iframe; do not restore the old top-level base tag. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Training Survey Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--g1:#0a3d12;--g2:#1f541c;--g3:#2e7d32;--sand:#e3dfaf;--bg:#f3f5ee;--card:#fff;--text:#1d2b21;--muted:#5f6d63;
+    --border:#dbe3d6;--blue:#0e609e;--gold:#e3a72f;--red:#c44536;--ok:#2e7d32;--shadow:0 1px 3px rgba(0,0,0,.05),0 8px 22px rgba(31,84,28,.07);--r:12px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.5}
+  .hidden{display:none!important}
+
+  /* loader + toast */
+  #loader{position:fixed;inset:0;background:rgba(243,245,238,.92);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;z-index:9999}
+  .spinner{width:42px;height:42px;border-radius:50%;border:4px solid #d5e5d3;border-top-color:var(--g2);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:11px 18px;border-radius:8px;font-weight:600;
+    z-index:10000;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;visibility:hidden;transition:opacity .25s;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;visibility:visible} #toast.err{background:var(--red)}
+
+  /* login */
+  #login{position:fixed;inset:0;background:linear-gradient(135deg,var(--g1),var(--g3));display:flex;align-items:center;justify-content:center;padding:20px;z-index:8000}
+  .lcard{background:#fff;border-radius:14px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .lhead{background:var(--sand);text-align:center;padding:22px 24px 16px}
+  .lhead .logos{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+  .lhead img{max-height:56px;background:#fff;border-radius:10px;padding:4px}
+  .lhead h1{margin:0;font-size:19px;color:var(--g1)} .lhead p{margin:4px 0 0;font-size:12.5px;color:#4a5a4d}
+  .lbody{padding:22px 26px 26px}
+  .lbody label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+  .lbody input{width:100%;padding:11px 13px;border:2px solid var(--border);border-radius:8px;font-size:15px;margin-bottom:14px;outline:none;font-family:inherit}
+  .lbody input:focus{border-color:#667eea}
+  .lbody button{width:100%;padding:12px;background:var(--g2);color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+  .lbody button:disabled{opacity:.6}
+  .lerr{background:#fdecea;color:#8a1f18;border-left:4px solid var(--red);padding:9px 12px;border-radius:6px;font-size:13px;margin-bottom:14px;display:none}
+  .lerr.show{display:block}
+  .lfoot{background:#fafbf7;text-align:center;padding:12px 20px;font-size:12px;color:var(--muted);border-top:1px solid #eef1ea}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  .sidebar{background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;padding:20px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{padding:0 18px 16px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px}
+  .brand .logos{display:flex;gap:8px;margin-bottom:10px}
+  .brand img{height:38px;background:#fff;border-radius:9px;padding:3px}
+  .brand h1{margin:0;font-size:14px;line-height:1.3} .brand p{margin:4px 0 0;font-size:11px;opacity:.7}
+  nav{padding:0 10px;display:flex;flex-direction:column}
+  .glabel{padding:12px 12px 5px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.8px}
+  nav button{background:transparent;border:0;color:#d3e4d1;text-align:left;padding:9px 12px;border-radius:8px;font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer;margin-bottom:2px}
+  nav button:hover{background:rgba(255,255,255,.1);color:#fff} nav button.active{background:#fff;color:var(--g1)}
+  .sfoot{padding:14px 18px 0;margin-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(255,255,255,.7)}
+  .sfoot .who{color:#fff;font-family:monospace;font-size:11.5px;word-break:break-all}
+  .role{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-transform:uppercase;letter-spacing:.5px}
+  .sfoot button{width:100%;margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px;border-radius:8px;cursor:pointer;font-weight:600;font-family:inherit}
+  .menu{display:none;position:fixed;top:12px;left:12px;z-index:850;background:var(--g2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:18px}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:799} .backdrop.show{display:block}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:800;transform:translateX(-100%);transition:transform .25s}
+    .sidebar.open{transform:none}.menu{display:block}}
+  main{padding:22px 26px 60px;overflow-x:hidden}
+  @media(max-width:640px){main{padding:62px 14px 40px}}
+
+  .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+  .head h2{margin:0 0 3px;font-size:22px;color:var(--g1)} .head p{margin:0;color:var(--muted);font-size:13.5px}
+  .btn{font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+  .btn:hover{border-color:var(--g2);color:var(--g1)} .btn.primary{background:var(--g2);border-color:var(--g2);color:#fff} .btn.primary:hover{background:var(--g1);color:#fff}
+  .btn.sm{padding:5px 10px;font-size:12px}
+
+  .filters{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;box-shadow:var(--shadow)}
+  .filters label{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .filters select,.field input,.field select,.search{width:100%;padding:8px 10px;border:2px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;outline:none}
+  .filters select:focus,.field input:focus,.field select:focus,.search:focus{border-color:#667eea}
+  .nline{font-size:12.5px;color:var(--muted);font-weight:600}
+
+  .page{display:none} .page.show{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px 14px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g2)}
+  .kpi.b:before{background:var(--blue)} .kpi.y:before{background:var(--gold)} .kpi.r:before{background:var(--red)}
+  .kpi .l{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .kpi .v{font-size:26px;font-weight:800;color:var(--g1);line-height:1.15;margin-top:3px}
+  .kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  @media(max-width:1000px){.grid3{grid-template-columns:1fr 1fr}} @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .grid2 .card,.grid3 .card{margin-bottom:0}
+  .card h3{margin:0 0 3px;font-size:14.5px;color:var(--g1)} .card .sub{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+  .cv{position:relative;height:290px} .cv.tall{height:600px} .cv.mid{height:380px} .cv.short{height:230px}
+  .alert{padding:11px 15px;border-radius:8px;font-size:13.5px;margin-bottom:14px}
+  .alert.info{background:#e7f1f9;border:1px solid #c4def0;color:#0b4d7c} .alert.warn{background:#fff6db;border:1px solid #e8c96a;color:#6b4d00}
+  .alert.ok{background:#e8f4ee;border:1px solid #c8e3d4;color:#1d5a2a}
+  .insights{margin:0;padding-left:20px;line-height:1.75} .insights li{margin-bottom:2px}
+  .suppressed .data-block{display:none}
+
+  /* tables */
+  .tscroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+  table.t{width:100%;border-collapse:collapse;font-size:13px}
+  table.t th{background:#eef3e6;color:var(--g1);text-align:left;padding:9px 11px;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-bottom:1px solid var(--border)}
+  table.t th.sortable{cursor:pointer;user-select:none} table.t td{padding:9px 11px;border-bottom:1px solid #eef1ea;vertical-align:top}
+  table.t tbody tr:hover{background:#f8faf5} table.t td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .pill.g{background:#e3f2e5;color:#1d5a2a}.pill.y{background:#fff3d1;color:#7a5a00}.pill.r{background:#fbe3e0;color:#8a1f18}.pill.b{background:#e0eef9;color:#0b4d7c}
+  .heat td,.heat th{text-align:center;padding:7px 8px} .heat td.lab,.heat th.lab{text-align:left;white-space:nowrap}
+  .legendrow{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px;color:var(--muted)}
+  .legendrow i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;line-height:1.1}
+  .chip{background:#eef3e6;color:var(--g1);border-radius:999px;padding:5px 13px;font-weight:700}
+  .quote{border-left:3px solid var(--gold);background:#fbfaf1;border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:9px}
+  .quote .m{font-size:11.5px;color:var(--muted);margin-bottom:3px} .quote p{margin:0;white-space:pre-wrap;word-break:break-word;font-size:13.5px}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;letter-spacing:.4px}
+  .footer{text-align:center;padding:22px 10px;margin-top:26px;background:transparent;color:#1f541c;border-radius:var(--r)}
+  .footer img{max-height:46px;background:#fff;border-radius:9px;padding:3px;margin:0 5px 8px}
+  .footer p{margin:2px 0 0;font-size:12.5px}
+  @media print{.sidebar,.menu,.filters,.btn,#toast{display:none!important}.layout{display:block}main{padding:0}.page{display:block!important;page-break-after:always}
+    .card,.kpi{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div><div id="loaderText" style="font-weight:600;color:var(--g2)">Loading…</div></div>
+<div id="toast" role="alert"></div>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login" class="hidden">
+  <div class="lcard">
+    <div class="lhead">
+      <div class="logos">
+        <img src="https://drive.google.com/thumbnail?id=1Lb8o73KUPVch0nmvrrugPgivQbxyPsQj" alt="CNL">
+        <img src="https://drive.google.com/thumbnail?id=1BQ0bWrVG89dqRBjh7DAruzDqLhjAjiIe" alt="Logo">
+      </div>
+      <h1>Post-Training Survey Dashboard</h1>
+      <p>Enrolment Officers Post-Training Survey · Organisers &amp; Resource Persons</p>
+    </div>
+    <div class="lbody">
+      <div class="lerr" id="lerr"></div>
+      <label for="lemail">Email Address</label>
+      <input type="email" id="lemail" autocomplete="username" placeholder="you@example.com">
+      <label for="lpass">Password</label>
+      <input type="password" id="lpass" autocomplete="current-password" placeholder="••••••••">
+      <button type="button" id="btnLogin">Sign In</button>
+    </div>
+    <div class="lfoot">Access is restricted to authorised organisers and resource persons.<br>Contact the training administrator for an account.</div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hidden">
+<button class="menu" id="menuBtn" aria-label="Menu">&#9776;</button>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logos">
+        <img src="https://drive.google.com/thumbnail?id=1Lb8o73KUPVch0nmvrrugPgivQbxyPsQj" alt="CNL">
+        <img src="https://drive.google.com/thumbnail?id=1BQ0bWrVG89dqRBjh7DAruzDqLhjAjiIe" alt="Logo">
+      </div>
+      <h1>Post-Training Survey Dashboard</h1>
+      <p>Enrolment Officers Training</p>
+    </div>
+    <nav id="nav">
+      <div class="glabel">Overview</div>
+      <button data-page="overview" class="active">Overview</button>
+      <button data-page="learning">Learning Gain</button>
+      <div class="glabel" data-roles="admin,organiser">Organisers</div>
+      <button data-page="audience" data-roles="admin,organiser">Audience Profile</button>
+      <button data-page="participants" data-roles="admin,organiser">Participants</button>
+      <div class="glabel">Training Content</div>
+      <button data-page="knowledge">Knowledge Check</button>
+      <button data-page="confidence">Confidence</button>
+      <button data-page="evaluation">Evaluation</button>
+      <button data-page="nps">NPS</button>
+      <button data-page="comments">Comments</button>
+      <div class="glabel">Account</div>
+      <button data-page="certificates" data-roles="admin">Certificates</button>
+      <button data-page="users" data-roles="admin">User Management</button>
+      <button data-page="password">Change Password</button>
+    </nav>
+    <div class="sfoot">
+      Signed in as<div class="who" id="who">—</div><div class="role" id="roleTag">—</div>
+      <div style="margin-top:10px;font-size:11px;">Last refreshed</div>
+      <div style="font-family:monospace;font-size:11px;color:rgba(255,255,255,.8)" id="refreshed">—</div>
+      <button id="btnLogout">Sign Out</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="filters hidden" id="filterBar" data-roles="admin,organiser">
+      <div><label>State of posting</label><select id="fState"></select></div>
+      <div style="display:flex;gap:8px;"><button class="btn" id="btnReset">Reset</button><button class="btn primary" id="btnRefresh">Refresh</button></div>
+      <div class="nline" id="nLine"></div>
+    </div>
+    <div class="alert warn hidden" id="suppressNote"></div>
+
+    <!-- OVERVIEW -->
+    <section class="page show" data-page="overview"><div class="data-block">
+      <div class="head"><div><h2>Overview</h2><p id="overviewSub"></p></div>
+        <div><button class="btn sm" onclick="window.print()">Print / Save PDF</button></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3 id="gaugeTitle">Overall</h3><p class="sub" id="gaugeSub"></p><div class="cv short"><canvas id="cGauge"></canvas></div></div>
+        <div class="card"><h3>Operations vs NIMC Act 2026</h3><p class="sub">Average % correct per knowledge section.</p><div class="cv short"><canvas id="cSections"></canvas></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Five Hardest Questions</h3><p class="sub">Lowest % correct after training.</p><div class="cv"><canvas id="cWeakQ"></canvas></div></div>
+        <div class="card"><h3>Key Insights</h3><p class="sub">Generated automatically from the current selection.</p><ul class="insights" id="insights"></ul></div>
+      </div>
+    </div></section>
+
+    <!-- LEARNING GAIN -->
+    <section class="page" data-page="learning"><div class="data-block">
+      <div class="head"><div><h2>Learning Gain</h2><p>Post-training responses matched to pre-training responses by email.</p></div></div>
+      <div class="kpis" id="gainKpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>Knowledge: Before vs After</h3><p class="sub">Score out of 60, matched participants only.</p><div class="cv"><canvas id="cGainCompare"></canvas></div></div>
+        <div class="card"><h3>Knowledge Gain Distribution</h3><p class="sub">Post score minus pre score (points out of 60).</p><div class="cv"><canvas id="cGainBins"></canvas></div></div>
+      </div>
+      <div class="card"><h3>Question Group Gains</h3><p class="sub">Operations (C1–C10) and the NIMC Act 2026 subset (C11–C20).</p><div class="cv short"><canvas id="cActGain"></canvas></div></div>
+      <div class="card" data-roles="admin,organiser"><h3>Average Knowledge Gain by State</h3><p class="sub">States with at least one matched respondent.</p><div class="cv mid"><canvas id="cGainState"></canvas></div></div>
+    </div></section>
+
+    <!-- AUDIENCE (organiser) -->
+    <section class="page" data-page="audience"><div class="data-block">
+      <div class="head"><div><h2>Audience Profile</h2><p>Who responded: sex, state of posting and submission timeline.</p></div></div>
+      <div class="grid2">
+        <div class="card"><h3>Sex</h3><p class="sub">Participants by sex.</p><div class="cv"><canvas id="cSex"></canvas></div></div>
+        <div class="card"><h3>State of Posting</h3><p class="sub">Number of respondents per state.</p><div class="cv"><canvas id="cState"></canvas></div></div>
+      </div>
+      <div class="card"><h3>Submissions Over Time</h3><p class="sub">Responses per day.</p><div class="cv"><canvas id="cTimeline"></canvas></div></div>
+    </div></section>
+
+    <!-- KNOWLEDGE -->
+    <section class="page" data-page="knowledge"><div class="data-block">
+      <div class="head"><div><h2>Knowledge Check</h2><p>Question-level results: C1–C10 operations, C11–C20 NIMC (Establishment) Act, 2026.</p></div></div>
+      <div class="card"><h3>% Correct by Question</h3>
+        <div class="legendrow"><span><i style="background:#c44536"></i>Below 30% (review question / re-teach)</span><span><i style="background:#e3a72f"></i>30–59%</span><span><i style="background:#2e7d32"></i>60% and above</span></div>
+        <div class="cv tall"><canvas id="cQuestions"></canvas></div></div>
+      <div class="card"><h3>Answer Choices per Question</h3>
+        <p class="sub">Share of participants choosing A, B, C or D. A strong wrong option shows a common misconception.</p>
+        <div class="cv tall"><canvas id="cDistract"></canvas></div></div>
+      <div class="card"><h3>Question Detail</h3>
+        <div class="tscroll"><table class="t" id="qTable"><thead><tr><th>Q</th><th>Topic</th><th>Section</th><th>% correct</th><th>Most chosen option</th><th>Most chosen wrong option</th><th>Flag</th></tr></thead><tbody></tbody></table></div></div>
+    </div></section>
+
+    <!-- CONFIDENCE -->
+    <section class="page" data-page="confidence"><div class="data-block">
+      <div class="head"><div><h2>Self-assessed Confidence After Training</h2><p>1 = Not confident at all · 5 = Very confident.</p></div></div>
+      <div class="grid2">
+        <div class="card"><h3>Average Confidence by Topic</h3><p class="sub">Lowest topics need the most attention.</p><div class="cv tall"><canvas id="cConfBar"></canvas></div></div>
+        <div class="card"><h3>Confidence Radar</h3><p class="sub">Shape of strengths and gaps.</p><div class="cv tall"><canvas id="cRadar"></canvas></div></div>
+      </div>
+      <div class="card"><h3>Rating Distribution (heat map)</h3><p class="sub">Percentage of participants giving each rating per topic.</p>
+        <div class="tscroll"><table class="t heat" id="heat"></table></div></div>
+      <div class="card"><h3>Stacked Rating Distribution</h3><div class="cv tall"><canvas id="cConfStack"></canvas></div></div>
+    </div></section>
+
+    <!-- EVALUATION -->
+    <section class="page" data-page="evaluation"><div class="data-block">
+      <div class="head"><div><h2>Evaluation</h2><p>Section scores are out of 4; average ratings are out of 5.</p></div></div>
+      <div class="grid2">
+        <div class="card"><h3>Section Scores</h3><p class="sub">Organisation, content, resource person, sessions, satisfaction.</p><div class="cv"><canvas id="cEvalSections"></canvas></div></div>
+        <div class="card"><h3>Section Summary</h3><div class="tscroll"><table class="t" id="evalTable"><thead><tr><th>Section</th><th>Items</th><th>Avg rating /5</th><th>Score /4</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+      <div class="card"><h3>Item Averages</h3><p class="sub">Lowest-rated items across all five evaluation sections.</p><div class="cv tall"><canvas id="cEvalItems"></canvas></div></div>
+    </div></section>
+
+    <!-- NPS -->
+    <section class="page" data-page="nps"><div class="data-block">
+      <div class="head"><div><h2>Net Promoter Score</h2><p>Based on question T8: recommend this training to a colleague (0–10).</p></div></div>
+      <div class="kpis" id="npsKpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>NPS Breakdown</h3><p class="sub">Promoters 9–10 · Passives 7–8 · Detractors 0–6.</p><div class="cv"><canvas id="cNps"></canvas></div></div>
+        <div class="card"><h3>Recommendation Scores</h3><p class="sub">Number of participants per score.</p><div class="cv"><canvas id="cRecommend"></canvas></div></div>
+      </div>
+      <div class="alert info" id="npsNote"></div>
+    </div></section>
+
+    <!-- COMMENTS -->
+    <section class="page" data-page="comments"><div class="data-block">
+      <div class="head"><div><h2>Comments</h2><p>What was useful, what should improve, and remarks on the resource person.</p></div></div>
+      <div class="grid2">
+        <div class="card"><h3>Word Cloud</h3><p class="sub">Words appearing in the most comments.</p><div class="chips" id="chips"></div></div>
+        <div class="card"><h3>Top Themes</h3><p class="sub">Number of comments mentioning each word.</p><div class="cv"><canvas id="cWords"></canvas></div></div>
+      </div>
+      <div class="card"><h3>Comment Participation</h3><div class="cv short"><canvas id="cCommentPart"></canvas></div></div>
+      <div class="card"><h3>All Comments</h3><p class="sub" id="commentsSub"></p><div id="commentList"></div></div>
+    </div></section>
+
+    <!-- PARTICIPANTS (organiser) -->
+    <section class="page" data-page="participants"><div class="data-block">
+      <div class="head"><div><h2>Participants</h2><p>Individual results. Handle personal data responsibly.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn" id="btnExport">Export CSV</button></div></div>
+      <input class="search" id="pSearch" placeholder="Search name, submission number, state…" style="margin-bottom:12px;max-width:420px">
+      <div class="nline" id="pCount" style="margin-bottom:8px"></div>
+      <div class="tscroll"><table class="t" id="pTable" style="min-width:1080px"><thead><tr>
+        <th>#</th><th class="sortable" data-k="id">Submission</th><th class="sortable" data-k="name">Name</th><th class="sortable" data-k="state">State</th>
+        <th>Sex</th><th class="sortable" data-k="avgConf">Confidence /5</th><th class="sortable" data-k="correct">Knowledge /20</th>
+        <th class="sortable" data-k="gain">Gain /60</th><th class="sortable" data-k="total">Total /100</th><th>NPS</th><th class="sortable" data-k="date">Date</th></tr></thead><tbody></tbody></table></div>
+    </div></section>
+
+    <!-- CERTIFICATES (admin) -->
+    <section class="page" data-page="certificates" data-roles="admin">
+      <div class="head"><div><h2>Certificates</h2><p>Set the training location and review every certificate issued.</p></div></div>
+      <div class="alert info"><b>Template placeholders:</b> only <code>{{FULL_NAME}}</code>, <code>{{Location}}</code> and <code>{{CERT_NO}}</code> are replaced.
+        The name is printed as <b>SURNAME First Name Other Names</b>; the certificate number is the full submission number.</div>
+      <div class="card"><h3>Training Location</h3>
+        <p class="sub">Enter this once here. Participants never enter it, and you do not need to edit the Google Slide.</p>
+        <div class="formgrid" style="grid-template-columns:2fr 1fr;align-items:end;">
+          <div class="field"><label>Location printed on certificates</label><input type="text" id="certLocation" placeholder="e.g. Abuja, Nigeria"></div>
+          <div><button class="btn primary" id="btnSaveCertLocation">Save Location</button></div>
+        </div>
+        <p class="sub" style="margin-top:12px;">Template ID: <span id="certTemplateId" style="font-family:monospace;">—</span></p>
+      </div>
+      <div class="card"><h3>Issued Certificates</h3>
+        <p class="sub">One row per successfully generated certificate. The PDF is emailed and downloaded; it is not stored in Drive.</p>
+        <div class="tscroll"><table class="t" id="certTable"><thead><tr>
+          <th>Date</th><th>Submission No.</th><th>Certificate No.</th><th>Name</th><th>Email</th>
+          <th>Location</th><th>PDF File</th><th>Email</th><th>Status</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- USERS (admin) -->
+    <section class="page" data-page="users">
+      <div class="head"><div><h2>User Management</h2><p>Create accounts and control who can see what.</p></div></div>
+      <div class="alert info"><b>Roles:</b> <span class="pill g">Admin</span> everything incl. user management ·
+        <span class="pill b">Organiser</span> all statistics, participant data, CSV export ·
+        <span class="pill y">Resource person</span> anonymous aggregate statistics only (no names, contacts, individual scores, state/sex breakdowns; hidden until at least 5 participants match).</div>
+      <div class="card"><h3>Add User</h3>
+        <div class="formgrid">
+          <div class="field"><label>Email</label><input type="email" id="uEmail"></div>
+          <div class="field"><label>Password (min 8)</label><input type="password" id="uPass" autocomplete="new-password"></div>
+          <div class="field"><label>Role</label><select id="uRole"><option value="resource_person">Resource person</option><option value="organiser">Organiser</option><option value="admin">Admin</option></select></div>
+          <div class="field"><label>Notes</label><input type="text" id="uNotes"></div>
+        </div><div style="margin-top:12px"><button class="btn primary" id="btnAddUser">Create User</button></div></div>
+      <div class="card"><h3>Accounts</h3><div class="tscroll"><table class="t" id="uTable"><thead><tr><th>Email</th><th>Role</th><th>Active</th><th>Last login</th><th>Notes</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+    <!-- PASSWORD -->
+    <section class="page" data-page="password">
+      <div class="head"><div><h2>Change Password</h2><p>All your other sessions will be signed out.</p></div></div>
+      <div class="card" style="max-width:520px"><div class="formgrid" style="grid-template-columns:1fr">
+        <div class="field"><label>Current password</label><input type="password" id="pwCur" autocomplete="current-password"></div>
+        <div class="field"><label>New password (min 8)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+        <div class="field"><label>Confirm new password</label><input type="password" id="pwNew2" autocomplete="new-password"></div></div>
+        <div style="margin-top:14px"><button class="btn primary" id="btnPw">Update Password</button></div></div>
+    </section>
+
+    <div class="footer">
+      <img src="https://drive.google.com/thumbnail?id=1rovoohmsc10VxMnig2NbrDv5_aaH9ukJ" alt="CBS Logo">
+      <p>&copy; 2026 Capacity Building and Support. All rights reserved.</p>
+    </div>
+  </main>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SESSION_KEY = 'post_dash_token';
+  var QLABEL = {C1:'NINAUTH purpose',C2:'Amputee enrolment',C3:'Rejected fingerprint capture',C4:'Enrolling a child',C5:'Self-service modification',
+    C6:'Unfamiliar error message',C7:'Faulty system licence',C8:'Before formatting a device',C9:'Report reconciliation',C10:'Irregular partner/agent',
+    C11:'Law establishing NIMC',C12:'Registration requirements',C13:'Identifier (no ID document)',C14:'Information given at enrolment',C15:'NIN characteristics',
+    C16:'NIN vs proof of citizenship',C17:'Unprescribed fee (s.31)',C18:'False entry penalty',C19:'Unauthorised data copying',C20:'What is AES'};
+  var BLABEL = {B1:'Windows enrolment',B2:'Android (KOICA) enrolment',B3:'Registering amputees',B4:'Special cases',B5:'Biometric quality',B6:'NINAUTH',
+    B7:'Self-service modification',B8:'NIN slip & card issuance',B9:'Error messages',B10:'Licence transfer & formatting',B11:'Reports & reconciliation',
+    B12:'Partners & agents',B13:'Identifiers & requirements (Act)',B14:'Offences & penalties (Act)',B15:'Data protection & disclosure'};
+  var PAL = ['#1f541c','#e3a72f','#0e609e','#5b0785','#c44536','#2a9d8f','#8d99ae','#f4a261','#6a994e','#264653'];
+  var PAGES_WITH_FILTER = ['overview','learning','audience','knowledge','confidence','evaluation','nps','comments','participants'];
+
+  var S = { token:null, session:null, data:null, page:'overview', rendered:{}, charts:{}, pSort:{k:'total',dir:'desc'} };
+  function $(s){return document.querySelector(s);} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+  function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  function loader(on,t){ $('#loaderText').textContent=t||'Loading…'; $('#loader').classList.toggle('hidden',!on); }
+  function toast(m,err){var t=$('#toast');t.textContent=m;t.className=(err?'err ':'')+'show';clearTimeout(toast._t);toast._t=setTimeout(function(){t.className='';},4500);}
+  function role(){return S.session?S.session.role:'';}
+  function isOrg(){return role()==='admin'||role()==='organiser';}
+  function saveTok(t){S.token=t;try{sessionStorage.setItem(SESSION_KEY,t);}catch(e){}}
+  function loadTok(){try{return sessionStorage.getItem(SESSION_KEY);}catch(e){return null;}}
+  function clearTok(){S.token=null;try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}}
+
+  function call(fn,args,ok,fail){
+    var run=google.script.run
+      .withSuccessHandler(function(r){
+        if(r&&r.error==='SESSION_INVALID'){expire();if(fail)fail(r);return;}
+        if(r&&r.error==='FORBIDDEN'){toast(r.message||'Access denied.',true);if(fail)fail(r);return;}
+        ok&&ok(r);})
+      .withFailureHandler(function(e){if(fail)fail(e);else toast('Server error. Please try again.',true);console.error(e);});
+    run[fn].apply(run,[S.token].concat(args||[]));
+  }
+  function expire(){clearTok();S.session=null;S.data=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');loginMsg('Your session has expired. Please sign in again.');loader(false);}
+  function loginMsg(m){var e=$('#lerr');e.textContent=m||'';e.classList.toggle('show',!!m);}
+
+  /* ---------------- auth ---------------- */
+  function doLogin(){
+    var email=$('#lemail').value.trim().toLowerCase(), pw=$('#lpass').value;
+    if(!email||!pw){loginMsg('Email and password are required.');return;}
+    var b=$('#btnLogin');b.disabled=true;b.textContent='Signing in…';loginMsg('');
+    google.script.run.withSuccessHandler(function(r){
+      b.disabled=false;b.textContent='Sign In';
+      if(!r||!r.success){loginMsg((r&&r.message)||'Sign-in failed.');return;}
+      saveTok(r.token);S.session={email:r.email,role:r.role};$('#lpass').value='';enter();
+    }).withFailureHandler(function(){b.disabled=false;b.textContent='Sign In';loginMsg('Could not connect. Please try again.');})
+    .authenticateUser(email,pw);
+  }
+  function enter(){
+    $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
+    $('#who').textContent=S.session.email;
+    $('#roleTag').textContent=S.session.role.replace('_',' ');
+    applyRoles();showPage('overview');loadData();
+  }
+  function applyRoles(){
+    $$('[data-roles]').forEach(function(el){
+      el.classList.toggle('hidden', el.getAttribute('data-roles').split(',').indexOf(role())<0);
+    });
+  }
+  function logout(){var t=S.token;clearTok();S.session=null;S.data=null;
+    $('#app').classList.add('hidden');$('#login').classList.remove('hidden');loginMsg('');
+    if(t)google.script.run.withFailureHandler(function(){}).logoutSession(t);}
+
+  function boot(){
+    var t=loadTok();
+    if(!t){loader(false);$('#login').classList.remove('hidden');return;}
+    S.token=t;
+    call('validateSession',[],function(r){
+      loader(false);
+      if(!r||!r.success){clearTok();$('#login').classList.remove('hidden');return;}
+      S.session={email:r.email,role:r.role};enter();
+    },function(){loader(false);clearTok();$('#login').classList.remove('hidden');});
+  }
+
+  /* ---------------- navigation ---------------- */
+  function showPage(p){
+    var btn=$('#nav button[data-page="'+p+'"]');
+    if(btn&&btn.getAttribute('data-roles')&&btn.getAttribute('data-roles').split(',').indexOf(role())<0)return;
+    S.page=p;
+    $$('.page').forEach(function(el){el.classList.toggle('show',el.getAttribute('data-page')===p);});
+    $$('#nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===p);});
+    $('#filterBar').classList.toggle('hidden',PAGES_WITH_FILTER.indexOf(p)<0||!S.data||!isOrg());
+    if(p==='users')loadUsers();
+    if(p==='certificates')loadCertSettings();
+    renderPage(p);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---------------- data ---------------- */
+  function filters(){return {state:isOrg()?$('#fState').value:''};}
+  function loadData(keepFilters){
+    loader(true,'Loading statistics…');
+    call('getDashboardData',[keepFilters?filters():{}],function(r){
+      loader(false);
+      if(!r||!r.success){toast((r&&r.message)||'Could not load data.',true);return;}
+      S.data=r;S.rendered={};
+      fillFilters(r.filterOptions,keepFilters);
+      $('#refreshed').textContent=r.generatedAt||'';
+      $('#nLine').textContent='n = '+r.filteredCount+' of '+r.totalAll+' post-training responses';
+      $('#filterBar').classList.toggle('hidden',PAGES_WITH_FILTER.indexOf(S.page)<0||!isOrg());
+      var sup=$('#suppressNote');
+      sup.classList.toggle('hidden',!r.suppressed);sup.textContent=r.message||'';
+      $('#main').classList.toggle('suppressed',!!r.suppressed);
+      renderPage(S.page);
+    },function(){loader(false);toast('Could not load data.',true);});
+  }
+  function fillSel(id,list,label,keep){
+    var el=$(id),cur=keep?el.value:'';
+    el.innerHTML='<option value="">'+label+'</option>'+(list||[]).map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
+    el.value=cur;
+  }
+  function fillFilters(o,keep){ if(o.state)fillSel('#fState',o.state,'All states',keep); }
+
+  /* ---------------- chart helpers ---------------- */
+  function chart(id,cfg){
+    var el=document.getElementById(id);if(!el)return;
+    if(typeof Chart==='undefined'){el.parentNode.innerHTML='<div class="alert warn">Charts could not load (Chart.js CDN is blocked on this network).</div>';return;}
+    if(S.charts[id])S.charts[id].destroy();
+    cfg.options=cfg.options||{};cfg.options.responsive=true;cfg.options.maintainAspectRatio=false;
+    S.charts[id]=new Chart(el,cfg);
+  }
+  function pctColor(p){return p<30?'#c44536':(p<60?'#e3a72f':'#2e7d32');}
+  function bar(id,labels,datasets,o){
+    o=o||{};
+    var val={beginAtZero:true,stacked:!!o.stacked};if(o.max)val.max=o.max;if(o.title)val.title={display:true,text:o.title};
+    var cat={stacked:!!o.stacked,ticks:{autoSkip:false}};if(o.catTitle)cat.title={display:true,text:o.catTitle};
+    chart(id,{type:'bar',data:{labels:labels,datasets:datasets},options:{
+      indexAxis:o.horizontal?'y':'x',plugins:{legend:{display:!!o.legend,position:'bottom'},tooltip:o.tooltip||{}},
+      scales:o.horizontal?{x:val,y:cat}:{x:cat,y:val}}});
+  }
+  function pie(id,items,type){
+    if(!items||!items.length){return;}
+    chart(id,{type:type||'doughnut',data:{labels:items.map(function(i){return i.label;}),
+      datasets:[{data:items.map(function(i){return i.count;}),backgroundColor:PAL,borderColor:'#fff',borderWidth:2}]},
+      options:{plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:function(c){
+        var tot=c.dataset.data.reduce(function(a,b){return a+b;},0)||1;return c.label+': '+c.raw+' ('+Math.round(c.raw/tot*100)+'%)';}}}}}});
+  }
+  function hist(id,items,color,xTitle){
+    chart(id,{type:'bar',data:{labels:items.map(function(i){return i.label;}),datasets:[{label:'Participants',data:items.map(function(i){return i.count;}),
+      backgroundColor:color,borderColor:'#fff',borderWidth:1,barPercentage:1,categoryPercentage:1}]},
+      options:{plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:xTitle},ticks:{autoSkip:false,maxRotation:60}},y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Participants'}}}}});
+  }
+  function qLabel(id){return id+' · '+(QLABEL[id]||'');}
+  function kpi(l,v,s,c){return '<div class="kpi '+(c||'')+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div>'+(s?'<div class="s">'+esc(s)+'</div>':'')+'</div>';}
+
+  /* ---------------- rendering ---------------- */
+  function renderPage(p){
+    if(!S.data||!S.data.agg)return;
+    if(S.rendered[p])return;S.rendered[p]=true;
+    var fns={overview:rOverview,learning:rLearning,audience:rAudience,knowledge:rKnowledge,confidence:rConfidence,
+      evaluation:rEvaluation,nps:rNps,comments:rComments,participants:rParticipants};
+    if(fns[p])fns[p]();
+  }
+
+  function rOverview(){
+    var a=S.data.agg,k=a.kpis,org=isOrg(),qs=a.questions;
+    $('#overviewSub').textContent=org?'Post-training results, learning gain and audience at a glance.':'What participants know and how confident they feel after training, to tailor your session.';
+    var weakest=qs.slice().sort(function(x,y){return x.correctPct-y.correctPct;})[0];
+    var lowConf=a.confidence.slice().sort(function(x,y){return x.avg-y.avg;})[0];
+    var h='';
+    h+=kpi('Post responses',a.total,S.data.totalAll+' in total');
+    if(org)h+=kpi('Average Total',k.avgTotal,'out of 100 (min '+k.minTotal+' · max '+k.maxTotal+')','b');
+    h+=kpi('Avg Knowledge',k.avgKnowledgePct+'%',k.avgCorrect+' of 20 correct');
+    h+=kpi('Avg Confidence',k.avgConfidence+' / 5','self-rated after training','y');
+    h+=kpi('Learning Gain',a.learning.matched?k.avgKnowledgeGain+' pts':'—','matched '+k.learningGainMatchPct+'% by email',a.learning.matched&&k.avgKnowledgeGain<0?'r':'');
+    h+=kpi('NPS',k.nps,'net promoter score',k.nps<0?'r':'b');
+    h+=kpi('Weakest Question',weakest.id,weakest.correctPct+'% correct','r');
+    h+=kpi('Lowest Confidence',lowConf.id,(BLABEL[lowConf.id]||'')+' · '+lowConf.avg,'y');
+    $('#kpis').innerHTML=h;
+
+    var val=org?k.avgTotal:k.avgKnowledgePct;
+    $('#gaugeTitle').textContent=org?'Average Total Score':'Average Knowledge Score';
+    $('#gaugeSub').textContent=org?val+' out of 100':val+'% correct across all 20 questions';
+    chart('cGauge',{type:'doughnut',data:{labels:['Score','Remaining'],datasets:[{data:[val,Math.max(0,100-val)],backgroundColor:[pctColor(val),'#e8ece3'],borderWidth:0}]},
+      options:{rotation:-90,circumference:180,cutout:'72%',plugins:{legend:{display:false},tooltip:{enabled:false}}},
+      plugins:[{id:'txt',afterDraw:function(c){var ctx=c.ctx,m=c.getDatasetMeta(0).data[0];ctx.save();ctx.font='800 30px Segoe UI';ctx.fillStyle='#0a3d12';ctx.textAlign='center';
+        ctx.fillText(val,m.x,m.y-6);ctx.font='12px Segoe UI';ctx.fillStyle='#5f6d63';ctx.fillText(org?'/ 100':'%',m.x,m.y+12);ctx.restore();}}]});
+    bar('cSections',['Operations (C1–C10)','NIMC Act 2026 (C11–C20)'],[{data:[k.opsPct,k.actPct],backgroundColor:[pctColor(k.opsPct),pctColor(k.actPct)],borderRadius:6}],{horizontal:true,max:100,title:'% correct'});
+    var five=qs.slice().sort(function(x,y){return x.correctPct-y.correctPct;}).slice(0,5);
+    bar('cWeakQ',five.map(function(q){return qLabel(q.id);}),[{data:five.map(function(q){return q.correctPct;}),backgroundColor:five.map(function(q){return pctColor(q.correctPct);}),borderRadius:6}],{horizontal:true,max:100,title:'% correct'});
+
+    var ins=[],bad=qs.filter(function(q){return q.correctPct<30;}).length,L=a.learning;
+    ins.push('<b>'+bad+'</b> of 20 questions were answered correctly by fewer than 30% of respondents'+(bad?' — review them for wording and re-teach the content.':'.'));
+    ins.push('Weakest area: <b>'+qLabel(weakest.id)+'</b> ('+weakest.correctPct+'% correct). Lowest confidence: <b>'+esc(BLABEL[lowConf.id])+'</b> ('+lowConf.avg+'/5).');
+    ins.push('<b>'+L.matched+'</b> post responses matched a pre response by email ('+L.matchPct+'%); average knowledge gain is <b>'+L.avgKnowledgeGain+'</b> points out of 60.');
+    ins.push('NPS is <b>'+k.nps+'</b>: '+a.nps.promoter+' promoters, '+a.nps.passive+' passives and '+a.nps.detractor+' detractors.');
+    if(org&&a.histograms){var below=a.histograms.total.slice(0,5).reduce(function(s,i){return s+i.count;},0);
+      ins.push('<b>'+Math.round(below/Math.max(1,a.total)*100)+'%</b> of participants scored below 50 out of 100.');}
+    $('#insights').innerHTML=ins.map(function(t){return '<li>'+t+'</li>';}).join('');
+  }
+
+  function rLearning(){
+    var a=S.data.agg,L=a.learning;
+    var h='';
+    h+=kpi('Matched responses',L.matched,L.matchPct+'% of post responses');
+    var dash=v=>L.matched?v:'—';
+    h+=kpi('Pre knowledge',dash(L.avgPreKnowledge),'average out of 60','b');
+    h+=kpi('Post knowledge',dash(L.avgPostKnowledge),'average out of 60');
+    h+=kpi('Knowledge gain',dash(L.avgKnowledgeGain),'points out of 60',L.matched&&L.avgKnowledgeGain<0?'r':'');
+    h+=kpi('Act questions gain',dash(L.avgActGain),'C11–C20, out of 10','y');
+    h+=kpi('Confidence gain',dash(L.avgConfidenceGain),'average rating change (1–5)','b');
+    h+=kpi('Improved / unchanged / declined',L.improved+' / '+L.unchanged+' / '+L.declined,'matched participants');
+    $('#gainKpis').innerHTML=h;
+    bar('cGainCompare',['Knowledge (/60)','Act questions (/10)','Confidence (1–5)'],[
+      {label:'Pre-training',data:[L.avgPreKnowledge,L.avgPreAct,L.avgPreConfidence],backgroundColor:'#8d99ae',borderRadius:5},
+      {label:'Post-training',data:[L.avgPostKnowledge,L.avgPostAct,L.avgPostConfidence],backgroundColor:'#1f541c',borderRadius:5}
+    ],{legend:true});
+    hist('cGainBins',a.gainBins,'#1f541c','Post minus pre knowledge score');
+    bar('cActGain',['Knowledge (all 20)','NIMC Act 2026 (C11–C20)','Confidence (avg rating)'],[
+      {label:'Average gain',data:[L.avgKnowledgeGain,L.avgActGain,L.avgConfidenceGain],backgroundColor:['#1f541c','#e3a72f','#0e609e'],borderRadius:5}
+    ],{legend:false,title:'Gain'});
+    if(isOrg()){
+      var st=(S.data.agg.groups&&S.data.agg.groups.state||[]).filter(function(g){return g.matched>0;});
+      bar('cGainState',st.map(function(g){return g.label+' (n='+g.matched+')';}),[{label:'Avg gain',data:st.map(function(g){return g.avgGain;}),backgroundColor:'#1f541c',borderRadius:5}],{horizontal:true,title:'Knowledge gain (points)'});
+    }
+  }
+
+  function rAudience(){
+    if(!isOrg())return;
+    var a=S.data.agg,d=a.demographics;
+    pie('cSex',d.sex,'doughnut');
+    var st=d.state.slice(0,20);
+    bar('cState',st.map(function(x){return x.label;}),[{label:'Respondents',data:st.map(function(x){return x.count;}),backgroundColor:'#1f541c',borderRadius:5}],{horizontal:true});
+    var tl=a.timeline||[];
+    chart('cTimeline',{type:'line',data:{labels:tl.map(function(x){return x.date;}),datasets:[{label:'Post responses',data:tl.map(function(x){return x.count;}),
+      borderColor:'#1f541c',backgroundColor:'rgba(31,84,28,.18)',fill:true,tension:.3,pointRadius:3}]},
+      options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+  }
+
+  function rKnowledge(){
+    var qs=S.data.agg.questions;
+    bar('cQuestions',qs.map(function(q){return qLabel(q.id);}),[{label:'% correct',data:qs.map(function(q){return q.correctPct;}),
+      backgroundColor:qs.map(function(q){return pctColor(q.correctPct);}),borderRadius:5}],{horizontal:true,max:100,title:'% of participants answering correctly'});
+    var L=['A','B','C','D'],wrongCols={A:'#6a994e',B:'#e3a72f',C:'#264653',D:'#8d99ae'};
+    var ds=L.map(function(l){return {label:'Option '+l,data:qs.map(function(q){return q.answered?Math.round(q.counts[l]/q.answered*1000)/10:0;}),
+      backgroundColor:wrongCols[l],borderColor:'#fff',borderWidth:1};});
+    bar('cDistract',qs.map(function(q){return qLabel(q.id);}),ds,{horizontal:true,stacked:true,max:100,title:'% choosing each option'});
+    $('#qTable tbody').innerHTML=qs.map(function(q){
+      var cls=q.correctPct<30?'r':(q.correctPct<60?'y':'g');
+      var flag=q.correctPct<30?'<span class="pill r">Review question / re-teach</span>':(q.correctPct<60?'<span class="pill y">Needs attention</span>':'<span class="pill g">Good</span>');
+      return '<tr><td><b>'+q.id+'</b></td><td>'+esc(QLABEL[q.id])+'</td><td>'+(q.group==='Act'?'NIMC Act 2026':'Operations')+'</td>'+
+        '<td class="n"><span class="pill '+cls+'">'+q.correctPct+'%</span></td>'+
+        '<td>'+(q.topOption?q.topOption+' ('+q.topOptionCount+' respondents)':'—')+'</td>'+
+        '<td>'+(q.topWrong?q.topWrong+' ('+q.topWrongCount+' respondents)':'—')+'</td><td>'+flag+'</td></tr>';}).join('');
+  }
+
+  function rConfidence(){
+    var cf=S.data.agg.confidence,sorted=cf.slice().sort(function(a,b){return a.avg-b.avg;});
+    bar('cConfBar',sorted.map(function(c){return c.id+' · '+BLABEL[c.id];}),[{label:'Average',data:sorted.map(function(c){return c.avg;}),
+      backgroundColor:sorted.map(function(c){return c.avg<2.5?'#c44536':(c.avg<3.5?'#e3a72f':'#2e7d32');}),borderRadius:5}],{horizontal:true,max:5,title:'Average rating (1–5)'});
+    chart('cRadar',{type:'radar',data:{labels:cf.map(function(c){return c.id+' '+BLABEL[c.id];}),datasets:[{label:'Average confidence',data:cf.map(function(c){return c.avg;}),
+      backgroundColor:'rgba(31,84,28,.2)',borderColor:'#1f541c',pointBackgroundColor:'#1f541c'}]},
+      options:{scales:{r:{min:0,max:5,ticks:{stepSize:1},pointLabels:{font:{size:10}}}},plugins:{legend:{display:false}}}});
+    var tint=['196,69,54','230,126,34','227,167,47','106,153,78','46,125,50'];
+    var h='<thead><tr><th class="lab">Topic</th><th>1 Not at all</th><th>2 Slightly</th><th>3 Moderately</th><th>4 Confident</th><th>5 Very</th><th>Avg</th></tr></thead><tbody>';
+    cf.forEach(function(c){
+      var tot=c.dist.reduce(function(a,b){return a+b;},0)||1;
+      h+='<tr><td class="lab"><b>'+c.id+'</b> '+esc(BLABEL[c.id])+'</td>'+c.dist.map(function(n,i){
+        var p=n/tot;return '<td style="background:rgba('+tint[i]+','+(0.08+p*0.85).toFixed(2)+');color:'+(p>.55?'#fff':'#1d2b21')+'" title="'+n+' participants">'+Math.round(p*100)+'%</td>';}).join('')+
+        '<td class="n">'+c.avg+'</td></tr>';});
+    $('#heat').innerHTML=h+'</tbody>';
+    var cols=['#c44536','#e67e22','#e3a72f','#6a994e','#2e7d32'],nm=['1 Not confident','2 Slightly','3 Moderately','4 Confident','5 Very confident'];
+    bar('cConfStack',cf.map(function(c){return c.id+' · '+BLABEL[c.id];}),nm.map(function(n,i){
+      return {label:n,data:cf.map(function(c){var t=c.dist.reduce(function(a,b){return a+b;},0)||1;return Math.round(c.dist[i]/t*1000)/10;}),backgroundColor:cols[i],borderColor:'#fff',borderWidth:1};}),
+      {horizontal:true,stacked:true,legend:true,max:100,title:'% of participants'});
+  }
+
+  function rEvaluation(){
+    var sec=S.data.agg.evalSections||[];
+    bar('cEvalSections',sec.map(function(s){return s.label;}),[{label:'Score /4',data:sec.map(function(s){return s.avgScore;}),
+      backgroundColor:sec.map(function(s){return s.avgScore<2.4?'#c44536':(s.avgScore<3.2?'#e3a72f':'#2e7d32');}),borderRadius:5}],
+      {horizontal:true,max:4,title:'Average section score (out of 4)'});
+    $('#evalTable tbody').innerHTML=sec.map(function(s){
+      return '<tr><td>'+esc(s.label)+'</td><td class="n">'+s.items+'</td><td class="n">'+s.avgRating+' / 5</td><td class="n"><b>'+s.avgScore+' / 4</b></td></tr>';}).join('');
+    var items=[];
+    sec.forEach(function(s){(s.itemAvgs||[]).forEach(function(it){items.push({id:it.id,label:it.label,avg:it.avg,sec:s.label});});});
+    items.sort(function(a,b){return a.avg-b.avg;});
+    var top=items.slice(0,15);
+    bar('cEvalItems',top.map(function(it){return it.id+' · '+it.label;}),[{label:'Average rating',data:top.map(function(it){return it.avg;}),
+      backgroundColor:top.map(function(it){return it.avg<3?'#c44536':(it.avg<4?'#e3a72f':'#2e7d32');}),borderRadius:5}],
+      {horizontal:true,max:5,title:'Average rating (1–5)'});
+  }
+
+  function rNps(){
+    var a=S.data.agg,n=a.nps;
+    var h='';
+    h+=kpi('NPS',n.score,'promoters minus detractors',n.score<0?'r':'b');
+    h+=kpi('Promoters',n.promoter,'scores 9–10');
+    h+=kpi('Passives',n.passive,'scores 7–8','y');
+    h+=kpi('Detractors',n.detractor,'scores 0–6','r');
+    h+=kpi('Average recommend',Math.round((n.promoter*9.5+n.passive*7.5+n.detractor*3)/Math.max(1,a.total)*10)/10,'out of 10');
+    $('#npsKpis').innerHTML=h;
+    pie('cNps',[{label:'Promoters (9–10)',count:n.promoter},{label:'Passives (7–8)',count:n.passive},{label:'Detractors (0–6)',count:n.detractor}],'doughnut');
+    hist('cRecommend',a.recommendBins,'#0e609e','Recommendation score (0–10)');
+    $('#npsNote').textContent='Net Promoter Score = % promoters − % detractors = '+n.score+'. Based on '+a.total+' post-training response'+(a.total===1?'':'s')+'.';
+  }
+
+  function rComments(){
+    var c=S.data.agg.comments,a=S.data.agg,words=c.wordFreq;
+    var max=words.length?words[0].count:1;
+    $('#chips').innerHTML=words.length?words.map(function(w){return '<span class="chip" style="font-size:'+(12+Math.round(w.count/max*16))+'px" title="'+w.count+' comments">'+esc(w.word)+'</span>';}).join(''):'<div style="color:var(--muted)">No comments yet.</div>';
+    var top=words.slice(0,15);
+    bar('cWords',top.map(function(w){return w.word;}),[{label:'Comments mentioning',data:top.map(function(w){return w.count;}),backgroundColor:'#0e609e',borderRadius:5}],{horizontal:true});
+    pie('cCommentPart',[{label:'Left a comment',count:a.total-c.blank},{label:'Left blank',count:c.blank}],'doughnut');
+    $('#commentsSub').textContent=c.list.length+' most recent comments'+(isOrg()?'.':' (anonymised).');
+    $('#commentList').innerHTML=c.list.length?c.list.map(function(q){
+      return '<div class="quote"><div class="m">'+esc(q.date)+(q.name?' · '+esc(q.name)+(q.state?' · '+esc(q.state):''):'')+'</div><p>'+esc(q.text)+'</p></div>';}).join(''):'<div style="color:var(--muted)">No comments yet.</div>';
+  }
+
+  function rParticipants(){
+    if(!isOrg())return;
+    var q=($('#pSearch').value||'').toLowerCase(),k=S.pSort.k,dir=S.pSort.dir==='asc'?1:-1;
+    var rows=(S.data.participants||[]).filter(function(p){return !q||[p.id,p.name,p.state].join(' ').toLowerCase().indexOf(q)>=0;});
+    rows.sort(function(a,b){var x=a[k],y=b[k];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*dir;});
+    $('#pCount').textContent=rows.length+' participants';
+    $('#pTable tbody').innerHTML=rows.map(function(p,i){
+      var band=p.total>=75?'<span class="pill g">High</span>':(p.total>=50?'<span class="pill b">Medium</span>':'<span class="pill y">Low</span>');
+      var gain=p.gain===null?'<span class="pill y">No match</span>':(p.gain>0?'<span class="pill g">+'+p.gain+'</span>':(p.gain<0?'<span class="pill r">'+p.gain+'</span>':'<span class="pill b">0</span>'));
+      return '<tr><td>'+(i+1)+'</td><td style="font-family:monospace">'+esc(p.id)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.state)+'</td><td>'+esc(p.sex)+
+        '</td><td class="n">'+p.avgConf+'</td><td class="n">'+p.correct+'</td><td class="n">'+gain+'</td><td class="n"><b>'+p.total+'</b> '+band+'</td><td>'+esc(p.npsCategory)+'</td><td>'+esc(p.date)+'</td></tr>';}).join('');
+  }
+
+  /* ---------------- certificates (admin) ---------------- */
+  function renderCertRecords(rows){
+    var tb=$('#certTable tbody');
+    if(!rows||!rows.length){tb.innerHTML='<tr><td colspan="9" style="color:var(--muted)">No certificates generated yet.</td></tr>';return;}
+    tb.innerHTML=rows.map(function(c){
+      return '<tr><td>'+esc(c.timestamp)+'</td><td style="font-family:monospace">'+esc(c.submissionNumber)+'</td>'+
+        '<td style="font-family:monospace">'+esc(c.certNo)+'</td><td>'+esc(c.fullName)+'</td><td>'+esc(c.email)+'</td>'+
+        '<td>'+esc(c.location)+'</td><td style="font-family:monospace">'+esc(c.fileName)+'</td>'+
+        '<td><span class="pill '+(c.emailSent?'g':'r')+'">'+(c.emailSent?'Sent':'Failed')+'</span></td>'+
+        '<td>'+esc(c.status)+(c.emailError?'<div class="sub" style="color:#c44536">'+esc(c.emailError)+'</div>':'')+'</td></tr>';
+    }).join('');
+  }
+  function loadCertSettings(){
+    if(role()!=='admin')return;
+    call('getCertificateAdminData',[],function(r){
+      if(!r||!r.success){toast((r&&r.message)||'Could not load certificate settings.',true);return;}
+      $('#certLocation').value=r.location||'';
+      $('#certTemplateId').textContent=r.templateId||'';
+      renderCertRecords(r.records||[]);
+    });
+  }
+  function saveCertLocation(){
+    var value=$('#certLocation').value.trim();
+    if(!value){toast('Location is required.',true);return;}
+    call('setCertificateLocation',[value],function(r){
+      if(!r||!r.success){toast((r&&r.message)||'Could not save location.',true);return;}
+      toast('Certificate location saved.');loadCertSettings();
+    });
+  }
+
+  /* ---------------- users / password ---------------- */
+  function loadUsers(){
+    if(role()!=='admin')return;
+    call('listUsers',[],function(r){
+      if(!r||!r.success){toast((r&&r.message)||'Could not load users.',true);return;}
+      $('#uTable tbody').innerHTML=r.users.map(function(u){
+        var on=u.active==='yes';
+        return '<tr><td>'+esc(u.email)+'</td><td><span class="pill '+(u.role==='admin'?'g':(u.role==='organiser'?'b':'y'))+'">'+esc(u.role.replace('_',' '))+'</span></td>'+
+          '<td><span class="pill '+(on?'g':'r')+'">'+(on?'Yes':'No')+'</span></td><td>'+esc(String(u.lastLogin).slice(0,16))+'</td><td>'+esc(u.notes)+'</td>'+
+          '<td style="white-space:nowrap"><button class="btn sm" data-a="toggle" data-e="'+esc(u.email)+'" data-on="'+(on?1:0)+'">'+(on?'Deactivate':'Activate')+'</button> '+
+          '<button class="btn sm" data-a="reset" data-e="'+esc(u.email)+'">Reset password</button> <button class="btn sm" data-a="revoke" data-e="'+esc(u.email)+'">Revoke sessions</button></td></tr>';}).join('');
+      $$('#uTable button').forEach(function(b){b.addEventListener('click',function(){userAction(b.getAttribute('data-a'),b.getAttribute('data-e'),b.getAttribute('data-on')==='1');});});
+    });
+  }
+  function userAction(a,email,on){
+    if(a==='toggle'){if(!confirm((on?'Deactivate ':'Activate ')+email+'?'))return;call('setUserActive',[email,!on],function(r){r.success?(toast('Updated.'),loadUsers()):toast(r.message||'Failed.',true);});}
+    else if(a==='reset'){var p=prompt('New password for '+email+' (min 8 characters):');if(!p)return;call('resetUserPassword',[email,p],function(r){r.success?toast('Password reset; sessions revoked.'):toast(r.message||'Failed.',true);});}
+    else if(a==='revoke'){if(!confirm('Revoke all sessions for '+email+'?'))return;call('revokeUserSessions',[email],function(r){r.success?toast('Sessions revoked.'):toast(r.message||'Failed.',true);});}
+  }
+  function addUser(){
+    var p={email:$('#uEmail').value.trim(),password:$('#uPass').value,role:$('#uRole').value,notes:$('#uNotes').value.trim()};
+    if(!p.email||!p.password){toast('Email and password are required.',true);return;}
+    call('addUser',[p],function(r){if(r.success){toast('User created.');$('#uEmail').value=$('#uPass').value=$('#uNotes').value='';loadUsers();}else toast(r.message||'Failed.',true);});
+  }
+  function changePw(){
+    var c=$('#pwCur').value,n=$('#pwNew').value,n2=$('#pwNew2').value;
+    if(!c||!n){toast('All fields are required.',true);return;}
+    if(n.length<8){toast('New password must be at least 8 characters.',true);return;}
+    if(n!==n2){toast('Passwords do not match.',true);return;}
+    call('changeOwnPassword',[c,n],function(r){if(r.success){toast('Password changed. Please sign in again.');setTimeout(logout,1200);}else toast(r.message||'Failed.',true);});
+  }
+  function downloadCsv(text,filename){
+    var a=document.createElement('a');a.download=filename;
+    try{
+      if(window.Blob&&window.URL&&URL.createObjectURL){
+        var u=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8;'}));
+        a.href=u;document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(u);},2000);return;
+      }
+    }catch(e){}
+    // Fallback for sandboxed HtmlService iframes where blob URLs are unavailable.
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(text);
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }
+  function exportCsv(){
+    loader(true,'Preparing export…');
+    call('exportParticipantsCsv',[],function(r){
+      loader(false);
+      if(!r||!r.success){toast((r&&r.message)||'Export failed.',true);return;}
+      downloadCsv(r.csv,'post_training_participants_'+new Date().toISOString().slice(0,10)+'.csv');
+    },function(){loader(false);toast('Export failed.',true);});
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.addEventListener('DOMContentLoaded',function(){
+    $('#btnLogin').addEventListener('click',doLogin);
+    $('#lpass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+    $('#lemail').addEventListener('keydown',function(e){if(e.key==='Enter')$('#lpass').focus();});
+    $('#btnLogout').addEventListener('click',function(){if(confirm('Sign out?'))logout();});
+    $$('#nav button').forEach(function(b){b.addEventListener('click',function(){showPage(b.getAttribute('data-page'));$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('show');});});
+    $('#menuBtn').addEventListener('click',function(){$('#sidebar').classList.add('open');$('#backdrop').classList.add('show');});
+    $('#backdrop').addEventListener('click',function(){$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('show');});
+    $('#fState').addEventListener('change',function(){loadData(true);});
+    $('#btnReset').addEventListener('click',function(){$('#fState').value='';loadData(false);});
+    $('#btnRefresh').addEventListener('click',function(){loadData(true);});
+    $('#btnExport').addEventListener('click',exportCsv);
+    $('#pSearch').addEventListener('input',function(){S.rendered.participants=false;renderPage('participants');});
+    $$('#pTable th.sortable').forEach(function(th){th.addEventListener('click',function(){var k=th.getAttribute('data-k');
+      S.pSort=S.pSort.k===k?{k:k,dir:S.pSort.dir==='desc'?'asc':'desc'}:{k:k,dir:'desc'};S.rendered.participants=false;renderPage('participants');});});
+    $('#btnAddUser').addEventListener('click',addUser);
+    $('#btnSaveCertLocation').addEventListener('click',saveCertLocation);
+    $('#btnPw').addEventListener('click',changePw);
+    boot();
+  });
+})();
+</script>
+</body>
+</html>

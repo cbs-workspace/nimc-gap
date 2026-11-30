@@ -1,0 +1,10 @@
+{
+  "name": "nimc-gap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NIMC enrolment officers training survey - public landing page on Cloudflare Pages + manual Apps Script deployments",
+  "scripts": {
+    "build": "node tools/build.js",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name nimc-gap --branch main"
+  }
+}
