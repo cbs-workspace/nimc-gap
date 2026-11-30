@@ -16,7 +16,7 @@ Two Google Apps Script web apps (pre and post NIMC training surveys) bound to on
 - `Physics-pg/` is a separate dirty repo and is gitignored; never stage it when committing GAP.
 
 ## Shared Sheet state
-- Pre writes `Responses`, `Dashboard_Users`, `COUNTER_YYYY`; post writes `Responses_Post`, `Dashboard_Users_Post`, `Certificates`, `POST_COUNTER_YYYY`, `POST_CERT_LOCATION`. Counters/location are document properties on the bound Sheet.
+- Pre writes `Responses`, `Dashboard_Users`, `COUNTER_YYYY`; post writes `Responses_Post`, `Dashboard_Users_Post`, `Certificates`, `Certificate_Verification_Log`, `POST_COUNTER_YYYY`, `POST_CERT_LOCATION`. Counters/location are document properties on the bound Sheet.
 - Post learning gain joins to pre `Responses` by lowercase email and expects headers `Email Address`, `Knowledge Score (/60)`, `Submission Number`; don't rename that tab/headers or delete its rows.
 - Rows are positional: `buildHeaders_()` order, `submitForm()` row pushes, `dashLoadRows_()` header lookups, and HTML field IDs must stay in sync. Post evaluation prefixes are `O`/`D`/`R`/`S`/`T` (organisation/content/resource person/sessions/satisfaction).
 - Question data is duplicated: survey arrays `CONF`/`KQ` and dashboard `QLABEL`/`BLABEL` in both HTML files, plus `ANSWER_KEY`/`CONFIDENCE_ITEMS` in both `.gs` files. Update all relevant copies together; answer keys must stay server-side.
@@ -32,4 +32,5 @@ Two Google Apps Script web apps (pre and post NIMC training surveys) bound to on
 - Scores stay out of participant responses: `submitForm()` never returns totals; answer keys are never sent to the browser; confirmation emails show answers/section averages but no scores.
 - Post submit order is intentional: reserve number → generate certificate (running account needs edit access to the Slide template) → write `Responses_Post` → email PDF → write `Certificates`. Certificate failure blocks submission and rolls back the counter; email/audit failures do not.
 - Certificates come from a temporary Slide copy exported to PDF and trashed; `Certificates` stores metadata only, and changing the admin-set location affects future certificates only.
+- The post Slide template needs a `{{QR_CODE}}` text box (or an image whose alt text/title is `{{QR_CODE}}`/`{{QR}}`); the code replaces it with a QR PNG fetched server-side from `api.qrserver.com`. Without a tag, a 90 pt QR is added bottom-right. The QR encodes `<post-web-app-url>?verify=<cert-no>`; that public read-only route renders certificate details from `Certificates` and logs lookups to `Certificate_Verification_Log`. QR failure blocks the whole certificate/submission, matching existing certificate-failure behaviour.
 - Dashboard roles are `admin`, `organiser`, `resource_person`; resource persons get aggregate-only views with groups under 5 suppressed, and post `Certificates` is admin-only.

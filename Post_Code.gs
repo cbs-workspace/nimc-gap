@@ -13,16 +13,21 @@ const RESPONSE_SHEET_NAME = 'Responses_Post';
 const PRE_SHEET_NAME = 'Responses';
 const USERS_SHEET_NAME = 'Dashboard_Users_Post';
 
-/* Certificate settings. Only these three placeholders are replaced:
+/* Certificate settings. Text placeholders replaced in the Slide:
    {{FULL_NAME}} = SURNAME First Name Other Names
    {{Location}}  = admin-managed training location (never entered by participants)
-   {{CERT_NO}}   = the full submission number, e.g. CNL-NIMC-2026-000001 */
+   {{CERT_NO}}   = the full submission number, e.g. CNL-NIMC-2026-000001
+   Image placeholders {{QR_CODE}} / {{QR}} are replaced with a verification QR. */
 const CERT_TEMPLATE_ID = '1bmW_kiGcw5XLnENCfqowU9n6AP76Lvs7HhjIHLYvfC8';
 const CERT_PLACEHOLDER_NAME = '{{FULL_NAME}}';
 const CERT_PLACEHOLDER_LOCATION = '{{Location}}';
 const CERT_PLACEHOLDER_NO = '{{CERT_NO}}';
+const CERT_PLACEHOLDER_QR = '{{QR_CODE}}';
 const CERT_RECORD_SHEET_NAME = 'Certificates';
 const CERT_LOCATION_KEY = 'POST_CERT_LOCATION';
+const CERT_VERIFY_BASE_URL = ''; // blank = this web app's /exec URL
+const CERT_VERIFY_LOG_SHEET_NAME = 'Certificate_Verification_Log';
+const CERT_VERIFY_LOG_HEADERS = ['Checked At', 'Certificate No', 'Result'];
 const CERT_RECORD_HEADERS = [
   'Timestamp', 'Submission Number', 'Certificate No', 'Full Name', 'Email Address',
   'Location', 'Template Id', 'PDF File Name', 'Status', 'Email Sent', 'Email Error'
@@ -145,8 +150,13 @@ function htmlPart_(name) {
 }
 
 function doGet(e) {
+  const params = (e && e.parameter) || {};
+
+  // QR scans:  <web-app-url>?verify=<certificate-no>   (public, read-only)
+  if (params.verify) return certificateVerificationOutput_(params.verify);
+
   // Dashboard:  <web-app-url>?page=dashboard   (login required)
-  const isDashboard = !!(e && e.parameter && e.parameter.page === 'dashboard');
+  const isDashboard = params.page === 'dashboard';
   const output = HtmlService.createHtmlOutput(htmlPart_(isDashboard ? 'dashboard' : 'survey'));
   if (isDashboard) {
     return output
@@ -537,6 +547,109 @@ function readCertificateRecords_() {
   }).reverse();
 }
 
+/** Public, read-only certificate lookup used by the QR code on each PDF. */
+function certificateVerificationOutput_(certNo) {
+  const number = String(certNo == null ? '' : certNo).trim();
+  const record = number ? readCertificateRecords_().filter(function (r) {
+    return r.certNo === number && String(r.status || '').toLowerCase() === 'issued';
+  })[0] : null;
+  const valid = !!record;
+  logCertificateVerification_(number, valid ? 'Valid' : 'Not found');
+
+  const details = valid ? `
+      <div class="badge ok">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <span>Valid certificate</span>
+      </div>
+      <dl>
+        <dt>Awarded to</dt><dd>${esc_(record.fullName)}</dd>
+        <dt>Certificate No.</dt><dd>${esc_(record.certNo)}</dd>
+        <dt>Training location</dt><dd>${esc_(record.location)}</dd>
+        <dt>Issued on</dt><dd>${esc_(record.timestamp)}</dd>
+      </dl>
+      <p class="note">Checked against the official register of certificates issued by the NIMC Enrolment Officers Training Survey. Make sure the name and number above match the certificate you were shown.</p>`
+    : `
+      <div class="badge bad">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        <span>Certificate not found</span>
+      </div>
+      <p class="note">No issued certificate with the number <strong>${esc_(number) || '&mdash;'}</strong> exists in our register. The document may be altered. Please contact the organisers if you believe this is a mistake.</p>`;
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Certificate verification</title>
+  <style>
+    :root { --green:#094f18; --red:#b3261e; --ink:#1d2b21; --muted:#5f6d63; --line:#d5e2d4; --panel:#f3f8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 20px; background: #fff; color: var(--ink); font: 15px/1.55 "Segoe UI", Roboto, Arial, sans-serif; }
+    .wrap { max-width: 460px; margin: 0 auto; }
+    .bar { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--green) 0 70%, var(--red) 70% 100%); margin-bottom: 18px; }
+    h1 { margin: 0 0 18px; color: var(--green); font-size: 1.25rem; }
+    .badge { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; font-weight: 700; }
+    .badge svg { flex: none; }
+    .ok { background: var(--panel); border: 1px solid var(--line); color: var(--green); }
+    .bad { background: #fdecee; border: 1px solid #f3b9be; color: var(--red); }
+    dl { margin: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
+    dt { color: var(--muted); font-size: .9rem; }
+    dd { margin: 0; font-weight: 600; word-break: break-word; }
+    .note { margin: 22px 0 0; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar"></div>
+    <h1>NIMC Enrolment Officers Training Survey &middot; Certificate verification</h1>
+    ${details}
+  </div>
+</body>
+</html>`;
+
+  return HtmlService.createHtmlOutput(html)
+    .setTitle('Certificate verification')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/** Best-effort audit of public QR lookups; never blocks the result page. */
+function certificateVerificationLogSheet_() {
+  const ss = getResponseSpreadsheet_();
+  let sh = ss.getSheetByName(CERT_VERIFY_LOG_SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(CERT_VERIFY_LOG_SHEET_NAME);
+
+  const lastCol = sh.getLastColumn();
+  const existing = lastCol > 0
+    ? sh.getRange(1, 1, 1, lastCol).getValues()[0]
+        .map(function (v) { return String(v == null ? '' : v).trim(); })
+    : [];
+  const missing = CERT_VERIFY_LOG_HEADERS.filter(function (h) { return existing.indexOf(h) < 0; });
+  if (!sh.getLastRow()) {
+    sh.getRange(1, 1, 1, CERT_VERIFY_LOG_HEADERS.length).setValues([CERT_VERIFY_LOG_HEADERS]);
+  } else if (missing.length) {
+    sh.getRange(1, existing.length + 1, 1, missing.length).setValues([missing]);
+  }
+  sh.getRange(1, 1, 1, Math.max(existing.length, CERT_VERIFY_LOG_HEADERS.length))
+    .setFontWeight('bold').setBackground('#e3dfaf');
+  sh.setFrozenRows(1);
+  sh.getRange(2, 2, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('@');
+  return sh;
+}
+
+function logCertificateVerification_(certNo, result) {
+  try {
+    const sh = certificateVerificationLogSheet_();
+    const r = sh.getLastRow() + 1;
+    sh.getRange(r, 2, 1, 1).setNumberFormat('@');
+    sh.getRange(r, 1, 1, CERT_VERIFY_LOG_HEADERS.length)
+      .setValues([[new Date(), String(certNo || ''), String(result || '')]]);
+  } catch (err) {
+    Logger.log('Certificate verification log failed: ' + err.toString());
+  }
+}
+
 function recordCertificate_(cert, d, timestamp, emailSent, emailError) {
   const sh = certificateRecordSheet_();
   const r = sh.getLastRow() + 1;
@@ -549,9 +662,10 @@ function recordCertificate_(cert, d, timestamp, emailSent, emailError) {
 }
 
 /**
- * Creates a temporary copy of the Slides template, fills the three placeholders,
- * exports it as a PDF, and trashes the temporary Slide. The PDF itself is not
- * saved in Drive; it is only emailed and returned to the browser.
+ * Creates a temporary copy of the Slides template, fills the text placeholders,
+ * replaces {{QR_CODE}} with a verification QR image, exports it as a PDF, and
+ * trashes the temporary Slide. The PDF itself is not saved in Drive; it is only
+ * emailed and returned to the browser.
  */
 function generateCertificate_(d, submissionNumber) {
   const location = getCertificateLocation_();
@@ -574,6 +688,20 @@ function generateCertificate_(d, submissionNumber) {
     deck.replaceAllText(CERT_PLACEHOLDER_NAME, fullName);
     deck.replaceAllText(CERT_PLACEHOLDER_LOCATION, location);
     deck.replaceAllText(CERT_PLACEHOLDER_NO, certNo);
+
+    const qrBlob = fetchCertificateQr_(certificateVerifyUrl_(certNo));
+    const slides = deck.getSlides();
+    let placed = 0;
+    for (let i = 0; i < slides.length; i++) {
+      placed += fillCertificateImagePlaceholders_(
+        slides[i], [CERT_PLACEHOLDER_QR, '{{QR}}'], qrBlob
+      );
+    }
+    if (!placed && slides.length) {
+      const size = 90; // fallback: bottom-right corner when the template has no QR tag
+      slides[0].insertImage(qrBlob, deck.getPageWidth() - size - 24,
+        deck.getPageHeight() - size - 24, size, size);
+    }
     deck.saveAndClose();
 
     const pdfBlob = tempCopy.getAs(MimeType.PDF);
@@ -594,6 +722,54 @@ function generateCertificate_(d, submissionNumber) {
       catch (e) { Logger.log('Could not trash temporary certificate slide: ' + e.toString()); }
     }
   }
+}
+
+/** Verification URL encoded in the QR code printed on each certificate. */
+function certificateVerifyUrl_(certNo) {
+  const base = String(CERT_VERIFY_BASE_URL || ScriptApp.getService().getUrl() || '').trim();
+  if (!base) throw new Error('Certificate verification URL is not available.');
+  return base + (base.indexOf('?') > -1 ? '&' : '?') +
+    'verify=' + encodeURIComponent(String(certNo));
+}
+
+/** Fetches the QR PNG server-side; failure blocks certificate generation. */
+function fetchCertificateQr_(text) {
+  const url = 'https://api.qrserver.com/v1/create-qr-code/' +
+    '?size=400x400&margin=10&ecc=M&format=png&data=' + encodeURIComponent(String(text));
+  let lastErr;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+      if (res.getResponseCode() === 200) return res.getBlob().setName('qr.png');
+      lastErr = 'HTTP ' + res.getResponseCode();
+    } catch (err) {
+      lastErr = err;
+    }
+    Utilities.sleep(800);
+  }
+  throw new Error('QR generation failed: ' + lastErr);
+}
+
+/** Replaces a {{QR_CODE}} text box (or tagged image) in place with the QR PNG. */
+function fillCertificateImagePlaceholders_(slide, tags, blob) {
+  let placed = 0;
+  slide.getShapes().forEach(function (shape) {
+    let text = '';
+    try { text = shape.getText().asString().trim(); } catch (err) { /* not a text shape */ }
+    if (tags.indexOf(text) > -1) {
+      shape.replaceWithImage(blob);
+      placed++;
+    }
+  });
+  slide.getImages().forEach(function (image) {
+    const description = String(image.getDescription() || '').trim();
+    const title = String(image.getTitle() || '').trim();
+    if (tags.indexOf(description) > -1 || tags.indexOf(title) > -1) {
+      image.replace(blob);
+      placed++;
+    }
+  });
+  return placed;
 }
 
 /** Undo the reserved submission number if a submission is blocked by an error. */

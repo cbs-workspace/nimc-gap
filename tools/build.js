@@ -3,7 +3,8 @@
  *
  * Source of truth for the site is public/. This script copies it into dist/
  * after checking that the four live GAS URLs, the exact GAS footer text, the
- * modal iframe markup, and the GAS framing settings are all still present.
+ * modal iframe markup, the GAS framing settings, and the post certificate
+ * QR/verification support are all still present.
  *
  * No dependencies. Run: npm run build
  */
@@ -70,6 +71,13 @@ for (const gs of ['Pre_Code.gs', 'Post_Code.gs']) {
   const code = read(gs);
   const framed = code.match(/setXFrameOptionsMode\(HtmlService\.XFrameOptionsMode\.ALLOWALL\)/g) || [];
   if (framed.length < 2) fail(gs + ' must allow framing in both doGet() branches');
+}
+
+const postCode = read('Post_Code.gs');
+if (!postCode.includes('{{QR_CODE}}') ||
+    !postCode.includes('verify=') ||
+    !postCode.includes('Certificate_Verification_Log')) {
+  fail('post certificate QR/verification support is missing');
 }
 
 for (const html of ['Pre_index.html', 'Post_index.html']) {
