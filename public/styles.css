@@ -14,11 +14,14 @@
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 15px/1.6 "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .page {
@@ -39,18 +42,22 @@ body {
 }
 
 .logo {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   width: auto;
+  max-width: 22vw;
   max-height: 72px;
+  height: auto;
   padding: 5px;
   background: #fff;
   border-radius: 12px;
+  object-fit: contain;
 }
 
 .header-copy {
   flex: 1 1 auto;
   min-width: 0;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .header-copy h1 {
@@ -93,12 +100,13 @@ main { padding: 30px 24px 12px; }
 
 .apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 22px;
 }
 
 .card {
   position: relative;
+  min-width: 0;
   padding: 24px;
   background: var(--card);
   border: 1px solid var(--border);
@@ -129,6 +137,7 @@ main { padding: 30px 24px 12px; }
   margin: 0 0 8px;
   color: var(--green-dark);
   font-size: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 .card p { margin: 0 0 18px; color: var(--muted); }
@@ -144,7 +153,7 @@ main { padding: 30px 24px 12px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
+  min-height: 44px;
   padding: 9px 16px;
   border: 0;
   border-radius: 8px;
@@ -152,6 +161,7 @@ main { padding: 30px 24px 12px; }
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform .12s ease, background-color .12s ease;
 }
 
@@ -174,7 +184,7 @@ main { padding: 30px 24px 12px; }
 .btn--secondary:hover { background: #f2f8fc; }
 
 .btn--ghost {
-  min-height: 34px;
+  min-height: 40px;
   padding: 6px 12px;
   background: transparent;
   color: var(--green-dark);
@@ -202,7 +212,7 @@ main { padding: 30px 24px 12px; }
 .info li { margin-bottom: 6px; color: var(--muted); }
 
 .footer {
-  padding: 24px 16px;
+  padding: calc(24px + env(safe-area-inset-bottom)) 16px 24px;
   text-align: center;
   background: transparent;
   color: var(--green);
@@ -211,11 +221,13 @@ main { padding: 30px 24px 12px; }
 
 .footer img {
   max-height: 52px;
+  max-width: 60vw;
   width: auto;
   margin-bottom: 8px;
   padding: 4px;
   background: #fff;
   border-radius: 9px;
+  object-fit: contain;
 }
 
 .footer p {
@@ -252,6 +264,11 @@ main { padding: 30px 24px 12px; }
   border-bottom: 2px solid var(--green);
 }
 
+.dialog-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .dialog-copy h2 {
   margin: 0;
   color: var(--green-dark);
@@ -272,8 +289,8 @@ main { padding: 30px 24px 12px; }
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid var(--green-light);
   border-radius: 8px;
@@ -282,12 +299,14 @@ main { padding: 30px 24px 12px; }
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .icon-btn:hover { background: #eef5ec; }
 
 .app-dialog iframe {
   flex: 1 1 auto;
+  min-height: 0;
   display: block;
   width: 100%;
   border: 0;
@@ -295,14 +314,78 @@ main { padding: 30px 24px 12px; }
 }
 
 @media (max-width: 680px) {
-  .topbar { flex-wrap: wrap; justify-content: center; padding: 16px; }
+  body { font-size: 14.5px; }
+
+  .page { box-shadow: none; }
+
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 14px calc(14px + env(safe-area-inset-top));
+  }
+
   .header-copy { order: 3; flex-basis: 100%; }
-  .logo { max-height: 58px; }
-  main { padding: 24px 16px 8px; }
-  .actions { flex-direction: column; }
-  .btn { width: 100%; }
-  .app-dialog { width: calc(100vw - 16px); height: calc(100vh - 16px); }
-  .dialog-head { flex-wrap: wrap; }
+
+  .header-copy h1 { font-size: 1.25rem; }
+  .header-copy h2 { font-size: .98rem; margin-bottom: 6px; }
+  .header-copy p { font-size: .88rem; }
+
+  .logo {
+    max-width: 40vw;
+    max-height: 52px;
+    padding: 4px;
+  }
+
+  main { padding: 20px 14px 8px; }
+  .intro { margin-bottom: 20px; }
+  .intro p { font-size: .92rem; }
+
+  .apps { grid-template-columns: 1fr; gap: 14px; }
+
+  .card { padding: 18px 16px; }
+  .card h3 { font-size: 1.2rem; }
+  .card p { margin-bottom: 14px; }
+
+  .actions { flex-direction: column; gap: 8px; }
+  .actions .btn { width: 100%; }
+
+  .info { margin-top: 20px; padding: 14px 16px; }
+  .info ul { padding-left: 18px; }
+  .info li { font-size: .9rem; }
+
+  .footer img { max-height: 44px; }
+  .footer p { font-size: .8rem; }
+
+  .app-dialog {
+    width: calc(100vw - 12px);
+    height: calc(100vh - 12px);
+    height: calc(100dvh - 12px);
+    border-radius: 10px;
+  }
+
+  .dialog-head {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-top));
+  }
+
+  .dialog-copy h2 { font-size: 1.02rem; }
+  .dialog-copy p { font-size: .78rem; }
+
   .dialog-actions { width: 100%; }
-  .dialog-actions .btn { width: auto; flex: 1 1 auto; }
+  .dialog-actions .btn { flex: 1 1 auto; width: auto; }
+}
+
+@media (max-width: 380px) {
+  .header-copy h1 { font-size: 1.12rem; }
+  .logo { max-width: 36vw; max-height: 44px; }
+  .card { padding: 16px 14px; }
+  .btn { padding: 8px 12px; }
+  .dialog-copy p { display: none; }
+}
+
+@media (max-height: 520px) {
+  .dialog-copy p { display: none; }
+  .dialog-head { padding-top: 8px; padding-bottom: 8px; }
 }
