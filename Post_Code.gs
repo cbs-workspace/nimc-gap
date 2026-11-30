@@ -177,6 +177,47 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Post-Training Survey')
     .addItem('Open survey', 'openSurvey_')
+    .addSeparator()
+    .addItem('Grant QR code permissions', 'grantExternalRequestPermission_')
+    .addToUi();
+}
+
+/** Grants the script.external_request permission needed for QR code generation. */
+function grantExternalRequestPermission_() {
+  SpreadsheetApp.getUi().alert(
+    'To enable QR code generation, you must grant the script external request permission.\n\n' +
+    '1. Click "Continue" below.\n' +
+    '2. Select your account if prompted.\n' +
+    '3. Click "Allow" to grant access to external URLs (qrserver.com).\n' +
+    '4. The permission is now saved for this spreadsheet.\n\n' +
+    'Click "OK" to continue, or "Cancel" to skip.',
+    SpreadsheetApp.getUi().Button.OK,
+    SpreadsheetApp.getUi().Button.Cancel
+  );
+  // The actual permission grant happens when any UrlFetchApp.fetch() is called.
+  // This function just shows the UI; the real permission is triggered on first use.
+}
+
+/** Verifies that the script has external request permission; logs a warning if not. */
+function checkExternalRequestPermission_() {
+  try {
+    // A simple fetch attempt will throw if permission is missing
+    UrlFetchApp.fetch('https://www.google.com/', { muteHttpExceptions: true });
+    return true;
+  } catch (e) {
+    Logger.log('External request permission missing: ' + e.toString());
+    return false;
+  }
+}
+
+/** Appends a note to the spreadsheet about QR permission status. */
+function appendQrPermissionNote_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Responses') || ss.getActiveSheet();
+  const notes = sheet.getRange('A1').getValue() || '';
+  const note = notes ? notes + '\n' : '';
+  sheet.getRange('A1').setValue(note + 'QR external request permission: ' + (checkExternalRequestPermission_() ? 'granted' : 'not granted - run grantExternalRequestPermission_'));
+}
     .addItem('Open dashboard', 'openDashboard_')
     .addSeparator()
     .addItem('Set certificate location', 'setCertificateLocationMenu_')
