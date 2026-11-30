@@ -45,6 +45,7 @@ if (!fs.existsSync(SRC) || !fs.statSync(SRC).isDirectory()) fail('public/ direct
 for (const required of [
   'public/index.html',
   'public/styles.css',
+  'public/_headers',
   'public/assets/Logo_CNL.png',
   'public/assets/Logo_NIMC.png',
   'public/assets/CBS_Logo_green.png',
